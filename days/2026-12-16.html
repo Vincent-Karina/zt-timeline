@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>2026-12-16 涨停时间轴</title>
+<style>
+:root{
+  --bg:#050505;
+  --panel:#111114;
+  --panel-2:#18181c;
+  --text:#f4f4f4;
+  --muted:#9a9a9a;
+  --line:#2c2c30;
+  --gold:#ffd54f;
+  --zt:#69f0ae;
+  --zb:#ff9100;
+  --wk:#ffd54f;
+  --hf:#69f0ae;
+  --xline:#00e5ff;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:13px/1.45 "Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative}
+.head{
+  padding:10px 18px 12px;
+  background:linear-gradient(180deg,#16140f 0%,#111114 100%);
+  border-bottom:1px solid var(--line);
+  box-shadow:inset 0 2px 0 var(--gold);
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand{
+  color:var(--gold);text-decoration:none;font-weight:750;letter-spacing:.12em;
+  font-size:12px;display:inline-flex;align-items:center;gap:8px;
+}
+.brand i{
+  display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:2px;
+  box-shadow:0 0 8px rgba(255,213,79,.7);
+}
+.top-meta{color:#888;font-size:12px}
+.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;font-weight:750;letter-spacing:.03em;color:#fff}
+h1 .wd{margin-left:8px;font-size:14px;font-weight:600;color:#aaa}
+.h-stats{display:flex;gap:8px}
+.h-stat{
+  min-width:76px;text-align:center;
+  background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;
+  padding:7px 12px 6px;
+}
+.h-stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:800;line-height:1.1}
+.h-stat span{display:block;font-size:10px;letter-spacing:.12em;color:#999;margin-top:3px}
+.h-stat.zt b{color:var(--zt)}
+.h-stat.zb b{color:var(--zb)}
+.h-stat.wk b{color:var(--wk)}
+.sub{display:none}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#eee;font-weight:600}
+.lg i{width:10px;height:10px;border-radius:2px;border:1px solid rgba(255,255,255,.45);flex-shrink:0}
+.leg-label{color:#777;font-size:11px;letter-spacing:.1em;margin-left:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px;color:#aaa}
+.key .k{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #2a2a2a;border-radius:999px;padding:2px 9px;background:#0a0a0a;
+}
+.key b{font-weight:700;color:#eee}
+.foot{
+  padding:7px 18px;font-size:11px;color:#777;line-height:1.45;
+  border-top:1px solid var(--line);background:#0c0c0c;
+}
+.wrap{overflow:auto;padding:10px 12px;min-height:0;position:relative;background:var(--bg);cursor:grab}
+.wrap.is-panning{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.wrap.is-panning *{cursor:grabbing!important}
+#stage{position:relative;display:inline-block;min-width:100%}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;background:#111114;position:relative;z-index:1}
+th,td{border:1px solid #2c2c30;padding:5px 6px;vertical-align:top}
+th{
+  background:#18181c;color:#fff;position:sticky;top:0;z-index:3;
+  font-size:12px;min-width:148px;max-width:200px;border-bottom:1px solid #444;
+  letter-spacing:.02em;
+}
+th .arr{display:block;font-weight:500;color:var(--gold);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+td.tm{
+  position:sticky;left:0;background:#121814;color:var(--zt);font-weight:800;
+  z-index:2;white-space:nowrap;min-width:52px;border-right:2px solid #1b5e20;
+  font-variant-numeric:tabular-nums;
+}
+.c{display:flex;align-items:center;gap:4px;width:100%;margin:0 0 5px;padding:6px 7px;border-radius:6px;border:2px solid #000;background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;font-weight:700;flex-wrap:nowrap}
+.c b{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.c i{font-style:normal;font-size:10px;background:#000;color:#ffd54f;padding:0 3px;border-radius:2px}
+.c .plate{font-style:normal;font-size:10px;font-weight:900;padding:1px 4px;border-radius:3px;border:1px solid #fff;letter-spacing:.02em;flex-shrink:0}
+.c .plate-main{background:#1565c0;color:#fff}
+.c .plate-cy{background:#ff6d00;color:#000}
+.c .plate-kc{background:#aa00ff;color:#fff}
+.c .plate-bj{background:#546e7a;color:#fff}
+.plate-leg{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:2px}
+.plate-leg .pl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#eee}
+.plate-leg .pl span{font-size:10px;font-weight:900;padding:1px 5px;border-radius:3px;border:1px solid #fff}
+.plate-leg .pl .plate-main{background:#1565c0;color:#fff}
+.plate-leg .pl .plate-cy{background:#ff6d00;color:#000}
+.plate-leg .pl .plate-kc{background:#aa00ff;color:#fff}
+.plate-leg .pl .plate-bj{background:#546e7a;color:#fff}
+.c.zt{border-style:solid;border-width:2px;border-color:#000;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.c.zb{border-style:dashed;border-width:4px;border-color:#111;box-shadow:0 0 0 2px #ffe082,0 0 0 5px #ff6d00,inset 0 0 0 1px rgba(0,0,0,.28);filter:none;opacity:1;background-image:repeating-linear-gradient(-45deg,transparent 0,transparent 5px,rgba(0,0,0,.16) 5px,rgba(0,0,0,.16) 10px)}
+.c.wk{outline:3px solid #ffd54f;outline-offset:1px}
+.c.mk{padding:2px 5px;margin:0 0 3px;font-size:10px;font-weight:800;width:auto;gap:2px;align-items:center}
+.c.mk b{font-size:10px;flex:1;text-align:left}
+.c.zb-mk{border-style:dashed;border-width:3px;border-color:#111;background:#3d2800;color:#ffea00;box-shadow:0 0 0 1px #ffe082,0 0 0 3px #ff6d00}
+.c.hf-mk{border-style:solid;border-width:2px;border-color:#00e676;background:#003d1f;color:#b9f6ca;box-shadow:0 0 0 1px #69f0ae}
+.c time,.c .zt-t{flex-shrink:0;font-style:normal;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.03em;background:#111;color:#ffe082;padding:0 4px;border-radius:2px;border:1px solid #ffe082;line-height:1.4;white-space:nowrap}
+.c.zb time,.c.zb .zt-t{color:#fff176;border-color:#ff9100}
+.c em{font-style:normal;font-size:10px;background:#000;color:#fff;padding:0 3px;border-radius:2px}
+.c em.r{background:#ffd54f;color:#000;font-weight:900}
+.c:hover{filter:brightness(1.15);z-index:5}
+#arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:40;padding:16px;backdrop-filter:blur(4px)}
+.mask.on{display:flex}
+.dlg{width:min(460px,100%);background:#161616;border:1px solid #3a3a3a;border-radius:14px;padding:16px 18px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+.dlg h2{margin:0 0 4px;font-size:17px;color:#fff;font-weight:750}
+.dlg .meta{color:var(--gold);font-size:12px;margin-bottom:10px}
+.dlg .logic{background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:12px;line-height:1.6;white-space:pre-wrap;color:#eee}
+.dlg button{margin-top:12px;width:100%;padding:9px;border:0;border-radius:999px;background:var(--gold);color:#111;font-weight:800;cursor:pointer;font-size:13px}
+.dlg button:hover{filter:brightness(1.06)}
+.edge-lab{font:10px/1.2 "Segoe UI","PingFang SC",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+@media (max-width:720px){
+  .head{padding:8px 12px 10px}
+  h1{font-size:18px}
+  .h-stat{min-width:64px;padding:6px 8px 5px}
+  .h-stat b{font-size:18px}
+}
+
+/* ZOOM_CSS_START */
+.zoombar{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #2c2c30;flex-wrap:wrap}
+.zoombar button{appearance:none;background:#1a1a1a;color:#f4f4f4;border:1px solid #3a3a3a;border-radius:999px;font:inherit;font-weight:700;font-size:12px;cursor:pointer;min-height:32px;padding:4px 12px;line-height:1.1}
+.zoombar button:hover{border-color:#ffd54f;color:#ffd54f}
+.zoombar button:disabled{opacity:.35;cursor:default;filter:none;border-color:#3a3a3a;color:#f4f4f4}
+.zoombar button:focus-visible{outline:2px solid #ffd54f;outline-offset:2px}
+#zoom-pct{min-width:56px;text-align:center;font-weight:800;color:#ffd54f;font-size:13px;font-variant-numeric:tabular-nums;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:999px;padding:6px 10px}
+.zoom-hint{color:#888;font-size:11px;font-weight:600}
+#stage.is-scaled{min-width:0}
+#stage.is-scaled > table{min-width:max-content;width:max-content}
+.wrap{touch-action:pan-x pan-y}
+/* ZOOM_CSS_END */
+</style></head><body>
+<div class="page">
+<div class="head">
+<div class="topbar">
+  <a class="brand" href="https://vincent-karina.github.io/zt-timeline/"><i></i>涨停时间轴</a>
+  <div class="top-meta">按涨停逻辑分列</div>
+</div>
+<div class="title-row">
+  <h1>2026年12月16日<span class="wd">周三</span></h1>
+  <div class="h-stats">
+    <div class="h-stat zt"><b>32</b><span>封板</span></div>
+    <div class="h-stat zb"><b>21</b><span>炸板</span></div>
+    <div class="h-stat wk"><b>19</b><span>弱封单</span></div>
+  </div>
+</div>
+<div class="leg"><span class="lg"><i style="background:#2979ff"></i>机器人 14</span><span class="lg"><i style="background:#6a1b9a"></i>AI应用 7</span><span class="lg"><i style="background:#2e7d32"></i>电池产业链 5</span><span class="lg"><i style="background:#ad1457"></i>JEPA 3</span><span class="lg"><i style="background:#00695c"></i>半导体 7</span><span class="lg"><i style="background:#c62828"></i>AI硬件 5</span><span class="lg"><i style="background:#78909c"></i>其他 12</span><span class="leg-label">板别</span><span class="plate-leg" title="按 A 股代码板别"><span class="pl"><span class="plate-main">主板</span>48</span><span class="pl"><span class="plate-cy">创业</span>4</span><span class="pl"><span class="plate-kc">科创</span>1</span></span></div>
+<div class="key">
+  <span class="k"><b style="color:#fff">实心</b>涨停封板</span>
+  <span class="k"><b style="color:#ff9100">虚线</b>炸板未回封</span>
+  <span class="k"><b style="color:#ffd54f">黄框</b>弱封单&lt;3000万</span>
+  <span class="k"><b style="color:#ffd54f">黄线</b>同列接力</span>
+  <span class="k"><b style="color:#ff9100">橙虚线</b>炸板关联</span>
+  <span class="k"><b style="color:#00e5ff">青线</b>跨列共享逻辑</span>
+  <span class="k"><b style="color:#ff9100">炸</b>/<b style="color:#69f0ae">回</b>分时标记</span>
+  <span class="k">点击卡片看逻辑 · 按住拖动 · 滚轮缩放</span>
+</div>
+<!-- ZOOM_BAR_START -->
+<div class="zoombar" id="zoombar">
+  <button type="button" id="zoom-out" title="缩小">－ 缩小</button>
+  <span id="zoom-pct" aria-live="polite" title="当前缩放比例">100%</span>
+  <button type="button" id="zoom-in" title="放大">＋ 放大</button>
+  <button type="button" id="zoom-reset" title="回到默认比例">重置</button>
+  <span class="zoom-hint">适配视口 · Ctrl/⌘+滚轮缩放 · 按住拖动平移</span>
+</div>
+<!-- ZOOM_BAR_END -->
+</div>
+<div class="wrap" id="wrap">
+<div id="stage">
+<svg id="arrows" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#ffea00"/>
+</marker>
+<marker id="ahz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#ff9100"/>
+</marker>
+<marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#00e5ff"/>
+</marker>
+</defs>
+</svg>
+<table id="grid"><thead><tr><th>时间</th><th style="border-top:4px solid #2979ff">机器人<span class='arr'>首开股份 → 广宇集团 → 兆威机电</span></th><th style="border-top:4px solid #6a1b9a">AI应用<span class='arr'>国光电器 → 智度股份 → 天融信</span></th><th style="border-top:4px solid #2e7d32">电池产业链<span class='arr'>华控赛格 → 璞源材料 → 金圆股份</span></th><th style="border-top:4px solid #ad1457">JEPA<span class='arr'>千里科技 → 思特奇 → 天奇股份</span></th><th style="border-top:4px solid #00695c">半导体<span class='arr'>电科芯片 → 睿能科技 → —</span></th><th style="border-top:4px solid #c62828">AI硬件<span class='arr'>青山纸业 → 汇源通信 → —</span></th><th style="border-top:4px solid #78909c">其他<span class='arr'>远程股份 → 京运通 → 宜宾纸业</span></th></tr></thead><tbody>
+<tr><td class="tm">09:25</td><td class="cell"><button type="button" class="c zt wk" id="s-600376" data-to="" data-logic="间接投资宇树+公司债融资+控股股东重组+房地产开发+养老" data-name="首开股份" data-code="600376" data-meta="一字板 · 3天3板 · 09:25" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>首开股份</b><span class="plate plate-main">主板</span><i>3板</i><time class="zt-t">09:25</time><em class="r">1394万 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-601777" data-to="300608" data-logic="JEPA+智能驾驶+赵明加盟" data-name="千里科技" data-code="601777" data-meta="→思特奇 · 一字板 · 首板 · 09:25" data-plate="主板" style="--bg:#ad1457;--fg:#fff" title="→ 思特奇"><b>千里科技</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:25</time><em class="r">1017万 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">09:30</td><td class="cell"><button type="button" class="c zt" id="s-002133" data-to="" data-logic="康养机器人+房地产（杭州）+农业种植+银发消费+互联网金融" data-name="广宇集团" data-code="002133" data-meta="一字板 · 2天2板 · 09:30" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>广宇集团</b><span class="plate plate-main">主板</span><i>2板</i><time class="zt-t">09:30</time><em class="">2.41亿</em></button><button type="button" class="c zb" id="s-603400" data-to="002979" data-logic="冲板未回封｜人形机器人+液冷+电动工具+充电桩｜炸×1｜炸板:09:30,10:32｜回封:09:31" data-name="华之杰" data-code="603400" data-meta="→雷赛智能 · 开1 · 09:30 · 炸10:32" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="→ 雷赛智能"><b>华之杰</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:30</time><em class="r">炸10:32</em></button><button type="button" class="c zb" id="s-002576" data-to="300508" data-logic="冲板未回封｜机器人+驱动电机铁芯+风电+核心客户比亚迪+新能源汽车｜炸×1｜炸板:09:33" data-name="通达动力" data-code="002576" data-meta="→维宏股份 · 开1 · 09:31 · 炸09:33" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="→ 维宏股份"><b>通达动力</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:31</time><em class="r">炸09:33</em></button><button type="button" class="c zt" id="s-003021" data-to="" data-logic="机器人灵巧手+减速器｜炸板:10:12｜回封:11:17" data-name="兆威机电" data-code="003021" data-meta="换手板 · 2天2板 · 开1 · 09:31→11:16 · 炸10:12 · 回11:17" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>兆威机电</b><span class="plate plate-main">主板</span><i>2板</i><time class="zt-t">09:31</time><em class="r">炸10:12 回11:17</em></button><button type="button" class="c zt wk" id="s-300508" data-to="" data-logic="灵巧手+机器人+工业互联网+维宏云｜炸板:09:37,13:32｜回封:13:04,14:05" data-name="维宏股份" data-code="300508" data-meta="换手板 · 首板 · 开2 · 09:32→14:04 · 炸13:32 · 回14:05" data-plate="创业" style="--bg:#2979ff;--fg:#fff" title=""><b>维宏股份</b><span class="plate plate-cy">创业</span><i>1</i><time class="zt-t">09:32</time><em class="r">炸13:32×2 回14:05 弱</em></button><button type="button" class="c zt wk" id="s-603728" data-to="" data-logic="人形机器人零部件+液冷+智能驾驶+光伏｜炸板:10:08｜回封:10:48" data-name="鸣志电器" data-code="603728" data-meta="换手板 · 首板 · 开1 · 09:33→10:47 · 炸10:08 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>鸣志电器</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:33</time><em class="r">炸10:08 回10:48 弱</em></button><button type="button" class="c zb" id="s-603337" data-to="002979" data-logic="冲板未回封｜人形机器人+工业缝制机械+智能成套服务商｜炸×3｜炸板:10:20,11:22｜回封:11:21" data-name="杰克科技" data-code="603337" data-meta="→雷赛智能 · 开3 · 09:34 · 炸11:22" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="→ 雷赛智能"><b>杰克科技</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:34</time><em class="r">炸11:22×3</em></button></td><td class="cell"><button type="button" class="c zt" id="s-002045" data-to="" data-logic="合作OpenAI+AI眼镜+AI手机+机器人声学" data-name="国光电器" data-code="002045" data-meta="一字板 · 7天3板 · 09:30" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>国光电器</b><span class="plate plate-main">主板</span><i>3板</i><time class="zt-t">09:30</time><em class="">2.35亿</em></button><button type="button" class="c zt" id="s-000676" data-to="" data-logic="AI应用+合作Meta+数字人民币+合作阿里｜炸板:09:39｜回封:09:39" data-name="智度股份" data-code="000676" data-meta="换手板 · 首板 · 开1 · 09:32→09:38 · 炸09:39 · 回09:39" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>智度股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:32</time><em class="r">炸09:39 回09:39</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-600719" data-to="" data-logic="冲板未回封｜热电联产+资产注入预期（大连国资）｜炸×1｜炸板:09:30,09:56｜回封:09:31" data-name="大连热电" data-code="600719" data-meta="开1 · 09:30 · 炸09:56" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>大连热电</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:30</time><em class="r">炸09:56</em></button><button type="button" class="c zb" id="s-600280" data-to="" data-logic="冲板未回封｜百货零售（南京）+剥离亏损资产+央厨食品+电商｜炸×2｜炸板:09:44" data-name="中央商场" data-code="600280" data-meta="开2 · 09:31 · 炸09:44" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>中央商场</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:31</time><em class="r">炸09:44×2</em></button><button type="button" class="c zt wk" id="s-002692" data-to="" data-logic="拟收购中复碳芯+碳纤维+电缆+半导体+电气设备｜炸板:09:40,09:46,13:46,13:49｜回封:09:45,09:51,13:47,13:53" data-name="远程股份" data-code="002692" data-meta="换手板 · 首板 · 开5 · 09:34→13:52 · 炸13:49 · 回13:53" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>远程股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:34</time><em class="r">炸13:49×5 回13:53 弱</em></button></td></tr><tr><td class="tm">09:35</td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-000676-blast" data-to="" data-logic="AI应用+合作Meta+数字人民币+合作阿里｜炸板:09:39｜回封:09:39" data-name="智度股份" data-code="000676" data-meta="换手板 · 首板 · 开1 · 09:32→09:38 · 炸09:39 · 回09:39" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="智度股份 炸09:39"><b>智度股份 炸09:39</b></button><button type="button" class="c mk hf-mk" id="s-000676-reseal" data-to="" data-logic="AI应用+合作Meta+数字人民币+合作阿里｜炸板:09:39｜回封:09:39" data-name="智度股份" data-code="000676" data-meta="换手板 · 首板 · 开1 · 09:32→09:38 · 炸09:39 · 回09:39" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="智度股份 回09:39"><b>智度股份 回09:39</b></button></td><td class="cell"><button type="button" class="c zt" id="s-000068" data-to="" data-logic="锂电负极+土地补偿款+机器人+工程设计+深圳创投" data-name="华控赛格" data-code="000068" data-meta="换手板 · 首板 · 09:35" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title=""><b>华控赛格</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:35</time><em class="">3226万</em></button><button type="button" class="c zt wk" id="s-603196" data-to="" data-logic="锂电池粘结剂+固态电池+服装（童装）+电子商务｜回封:10:38" data-name="璞源材料" data-code="603196" data-meta="换手板 · 首板 · 开1 · 09:38→10:38 · 回10:38" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title=""><b>璞源材料</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:38</time><em class="r">炸×1 回10:38 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-600130" data-to="" data-logic="冲板未回封｜消费电子+卫星通信+资产注入预期+参股华大北斗｜炸×1｜炸板:09:54" data-name="波导股份" data-code="600130" data-meta="开1 · 09:35 · 炸09:54" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>波导股份</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:35</time><em class="r">炸09:54</em></button><button type="button" class="c zb" id="s-002728" data-to="" data-logic="冲板未回封｜流感+中药+支原体肺炎药+糖尿病治疗｜炸×1｜炸板:09:54" data-name="特一药业" data-code="002728" data-meta="开1 · 09:37 · 炸09:54" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>特一药业</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:37</time><em class="r">炸09:54</em></button></td></tr><tr><td class="tm">09:40</td><td class="cell"><button type="button" class="c zt wk" id="s-002472" data-to="" data-logic="机器人减速器+汽车零部件+高精度齿轮｜炸板:09:44,10:00,11:13,11:17,11:20,11:26,13:07,13:33,13:36,13:40｜回封:09:49,11:12,11:16,11:19,11:21,13:04,13:08,13:35,13:39,14:34" data-name="双环传动" data-code="002472" data-meta="换手板 · 首板 · 开13 · 09:40→14:38 · 炸13:40 · 回14:34" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>双环传动</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:40</time><em class="r">炸13:40×13 回14:34 弱</em></button></td><td class="cell"><button type="button" class="c zt" id="s-002212" data-to="" data-logic="AI安全+OpenClaw安全+交换机｜炸板:09:46｜回封:09:47" data-name="天融信" data-code="002212" data-meta="换手板 · 首板 · 开1 · 09:42→09:46 · 炸09:46 · 回09:47" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>天融信</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:42</time><em class="r">炸09:46 回09:47</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-603163" data-to="" data-logic="冲板未回封｜半导体洁净室+中标PCB大单+并购重组猜想｜炸×1｜炸板:09:41" data-name="圣晖集成" data-code="603163" data-meta="开1 · 09:40 · 炸09:41" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>圣晖集成</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:40</time><em class="r">炸09:41</em></button></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-600280-blast" data-to="" data-logic="冲板未回封｜百货零售（南京）+剥离亏损资产+央厨食品+电商｜炸×2｜炸板:09:44" data-name="中央商场" data-code="600280" data-meta="开2 · 09:31 · 炸09:44" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="中央商场 炸09:44"><b>中央商场 炸09:44</b></button></td></tr><tr><td class="tm">09:45</td><td class="cell"></td><td class="cell"><button type="button" class="c zt" id="s-000818" data-to="" data-logic="DeepSeek+算力租赁+环氧丙烷+光模块+英伟达｜回封:09:49" data-name="航锦科技" data-code="000818" data-meta="换手板 · 4天3板 · 开1 · 09:48→09:49 · 回09:49" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>航锦科技</b><span class="plate plate-main">主板</span><i>3板</i><time class="zt-t">09:48</time><em class="r">炸×1 回09:49</em></button><button type="button" class="c mk zb-mk" id="s-002212-blast" data-to="" data-logic="AI安全+OpenClaw安全+交换机｜炸板:09:46｜回封:09:47" data-name="天融信" data-code="002212" data-meta="换手板 · 首板 · 开1 · 09:42→09:46 · 炸09:46 · 回09:47" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="天融信 炸09:46"><b>天融信 炸09:46</b></button><button type="button" class="c mk hf-mk" id="s-002212-reseal" data-to="" data-logic="AI安全+OpenClaw安全+交换机｜炸板:09:46｜回封:09:47" data-name="天融信" data-code="002212" data-meta="换手板 · 首板 · 开1 · 09:42→09:46 · 炸09:46 · 回09:47" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="天融信 回09:47"><b>天融信 回09:47</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-002406" data-to="" data-logic="冲板未回封｜华为昇腾+机器人+参股黄河信产+新能源汽车｜炸×1｜炸板:09:46" data-name="远东传动" data-code="002406" data-meta="开1 · 09:45 · 炸09:46" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>远东传动</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:45</time><em class="r">炸09:46</em></button></td></tr><tr><td class="tm">09:50</td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-000546" data-to="603399" data-logic="锂矿+碳酸锂+有色金属（铜、金）" data-name="金圆股份" data-code="000546" data-meta="→永杉锂业 · 换手板 · 首板 · 09:50" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title="→ 永杉锂业"><b>金圆股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:50</time><em class="r">2636万 弱</em></button></td><td class="cell"><button type="button" class="c zt" id="s-300608" data-to="002009" data-logic="JEPA+算力调度+AI智能体+战略合作华为" data-name="思特奇" data-code="300608" data-meta="→天奇股份 · 换手板 · 首板 · 09:54" data-plate="创业" style="--bg:#ad1457;--fg:#fff" title="→ 天奇股份"><b>思特奇</b><span class="plate plate-cy">创业</span><i>1</i><time class="zt-t">09:54</time><em class="">7122万</em></button></td><td class="cell"><button type="button" class="c zt wk" id="s-600877" data-to="" data-logic="卫星芯片+商业航天+薄膜铌酸锂调制器+低空经济" data-name="电科芯片" data-code="600877" data-meta="换手板 · 2天2板 · 09:51" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>电科芯片</b><span class="plate plate-main">主板</span><i>2板</i><time class="zt-t">09:51</time><em class="r">1102万 弱</em></button><button type="button" class="c zt wk" id="s-603933" data-to="" data-logic="存储芯片+机器人+拟收购博泰智能" data-name="睿能科技" data-code="603933" data-meta="换手板 · 首板 · 09:54" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>睿能科技</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:54</time><em class="r">387万 弱</em></button></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-002888" data-to="" data-logic="冲板未回封｜消费电子+无线耳机｜炸×1｜炸板:09:52" data-name="惠威科技" data-code="002888" data-meta="开1 · 09:51 · 炸09:52" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>惠威科技</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:51</time><em class="r">炸09:52</em></button><button type="button" class="c mk zb-mk" id="s-600130-blast" data-to="" data-logic="冲板未回封｜消费电子+卫星通信+资产注入预期+参股华大北斗｜炸×1｜炸板:09:54" data-name="波导股份" data-code="600130" data-meta="开1 · 09:35 · 炸09:54" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="波导股份 炸09:54"><b>波导股份 炸09:54</b></button><button type="button" class="c mk zb-mk" id="s-002728-blast" data-to="" data-logic="冲板未回封｜流感+中药+支原体肺炎药+糖尿病治疗｜炸×1｜炸板:09:54" data-name="特一药业" data-code="002728" data-meta="开1 · 09:37 · 炸09:54" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="特一药业 炸09:54"><b>特一药业 炸09:54</b></button></td></tr><tr><td class="tm">09:55</td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-603232" data-to="002467" data-logic="冲板未回封｜AI应用+数据安全+信创+华为鲲鹏｜炸×4｜炸板:10:00,10:08,14:33,14:35,14:58｜回封:10:06,14:31,14:34,14:36" data-name="格尔软件" data-code="603232" data-meta="→二六三 · 开4 · 09:57 · 炸14:58" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="→ 二六三"><b>格尔软件</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">09:57</time><em class="r">炸14:58×4</em></button></td><td class="cell"><button type="button" class="c zt wk" id="s-603399" data-to="" data-logic="锂矿+定增过会+钼+新能源汽车｜炸板:10:02｜回封:10:04" data-name="永杉锂业" data-code="603399" data-meta="换手板 · 首板 · 开1 · 09:59→10:03 · 炸10:02 · 回10:04" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title=""><b>永杉锂业</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">09:59</time><em class="r">炸10:02 回10:04 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-600719-blast" data-to="" data-logic="冲板未回封｜热电联产+资产注入预期（大连国资）｜炸×1｜炸板:09:30,09:56｜回封:09:31" data-name="大连热电" data-code="600719" data-meta="开1 · 09:30 · 炸09:56" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="大连热电 炸09:56"><b>大连热电 炸09:56</b></button></td></tr><tr><td class="tm">10:00</td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603399-blast" data-to="" data-logic="锂矿+定增过会+钼+新能源汽车｜炸板:10:02｜回封:10:04" data-name="永杉锂业" data-code="603399" data-meta="换手板 · 首板 · 开1 · 09:59→10:03 · 炸10:02 · 回10:04" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title="永杉锂业 炸10:02"><b>永杉锂业 炸10:02</b></button><button type="button" class="c mk hf-mk" id="s-603399-reseal" data-to="" data-logic="锂矿+定增过会+钼+新能源汽车｜炸板:10:02｜回封:10:04" data-name="永杉锂业" data-code="603399" data-meta="换手板 · 首板 · 开1 · 09:59→10:03 · 炸10:02 · 回10:04" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title="永杉锂业 回10:04"><b>永杉锂业 回10:04</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:05</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603728-blast" data-to="" data-logic="人形机器人零部件+液冷+智能驾驶+光伏｜炸板:10:08｜回封:10:48" data-name="鸣志电器" data-code="603728" data-meta="换手板 · 首板 · 开1 · 09:33→10:47 · 炸10:08 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="鸣志电器 炸10:08"><b>鸣志电器 炸10:08</b></button></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-002058" data-to="" data-logic="冲板未回封｜固态电池铝塑膜+摘帽+机器人｜炸×2｜炸板:10:10,10:58｜回封:10:38" data-name="紫竹高科" data-code="002058" data-meta="开2 · 10:08 · 炸10:58" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title=""><b>紫竹高科</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">10:08</time><em class="r">炸10:58×2</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:10</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-003021-blast" data-to="" data-logic="机器人灵巧手+减速器｜炸板:10:12｜回封:11:17" data-name="兆威机电" data-code="003021" data-meta="换手板 · 2天2板 · 开1 · 09:31→11:16 · 炸10:12 · 回11:17" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="兆威机电 炸10:12"><b>兆威机电 炸10:12</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:15</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-603690" data-to="" data-logic="冲板未回封｜半导体湿法设备+供货海力士/长鑫+订单增长｜炸×2｜炸板:13:45" data-name="至纯科技" data-code="603690" data-meta="开2 · 10:18 · 炸13:45" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>至纯科技</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">10:18</time><em class="r">炸13:45×2</em></button><button type="button" class="c zb" id="s-001212" data-to="" data-logic="冲板未回封｜光刻机+高纯石英砂+半导体设备+先进封装｜炸×1｜炸板:14:57" data-name="中旗新材" data-code="001212" data-meta="开1 · 10:19 · 炸14:57" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>中旗新材</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">10:19</time><em class="r">炸14:57</em></button></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:30</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603400-blast" data-to="" data-logic="冲板未回封｜人形机器人+液冷+电动工具+充电桩｜炸×1｜炸板:09:30,10:32｜回封:09:31" data-name="华之杰" data-code="603400" data-meta="→雷赛智能 · 开1 · 09:30 · 炸10:32" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="华之杰 炸10:32"><b>华之杰 炸10:32</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:35</td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk hf-mk" id="s-603196-reseal" data-to="" data-logic="锂电池粘结剂+固态电池+服装（童装）+电子商务｜回封:10:38" data-name="璞源材料" data-code="603196" data-meta="换手板 · 首板 · 开1 · 09:38→10:38 · 回10:38" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title="璞源材料 回10:38"><b>璞源材料 回10:38</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:40</td><td class="cell"><button type="button" class="c zt wk" id="s-603926" data-to="" data-logic="机器人（特斯拉）+空心电机轴+资产并购预期｜炸板:10:46｜回封:10:48" data-name="铁流股份" data-code="603926" data-meta="换手板 · 2天2板 · 开1 · 10:44→10:47 · 炸10:46 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>铁流股份</b><span class="plate plate-main">主板</span><i>2板</i><time class="zt-t">10:44</time><em class="r">炸10:46 回10:48 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">10:45</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603926-blast" data-to="" data-logic="机器人（特斯拉）+空心电机轴+资产并购预期｜炸板:10:46｜回封:10:48" data-name="铁流股份" data-code="603926" data-meta="换手板 · 2天2板 · 开1 · 10:44→10:47 · 炸10:46 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="铁流股份 炸10:46"><b>铁流股份 炸10:46</b></button><button type="button" class="c mk hf-mk" id="s-603926-reseal" data-to="" data-logic="机器人（特斯拉）+空心电机轴+资产并购预期｜炸板:10:46｜回封:10:48" data-name="铁流股份" data-code="603926" data-meta="换手板 · 2天2板 · 开1 · 10:44→10:47 · 炸10:46 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="铁流股份 回10:48"><b>铁流股份 回10:48</b></button><button type="button" class="c mk hf-mk" id="s-603728-reseal" data-to="" data-logic="人形机器人零部件+液冷+智能驾驶+光伏｜炸板:10:08｜回封:10:48" data-name="鸣志电器" data-code="603728" data-meta="换手板 · 首板 · 开1 · 09:33→10:47 · 炸10:08 · 回10:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="鸣志电器 回10:48"><b>鸣志电器 回10:48</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-002213" data-to="" data-logic="冲板未回封｜存储芯片+钨+锂精矿+机器人+无人驾驶｜炸×1｜炸板:13:24" data-name="大为股份" data-code="002213" data-meta="开1 · 10:46 · 炸13:24" data-plate="主板" style="--bg:#00695c;--fg:#fff" title=""><b>大为股份</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">10:46</time><em class="r">炸13:24</em></button></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-601908" data-to="" data-logic="多晶硅涨价+光伏+电力+半导体设备+稀土永磁+金刚石炉｜炸板:13:21｜回封:13:22" data-name="京运通" data-code="601908" data-meta="换手板 · 首板 · 开1 · 10:47→13:21 · 炸13:21 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>京运通</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">10:47</time><em class="r">炸13:21 回13:22 弱</em></button></td></tr><tr><td class="tm">10:55</td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002058-blast" data-to="" data-logic="冲板未回封｜固态电池铝塑膜+摘帽+机器人｜炸×2｜炸板:10:10,10:58｜回封:10:38" data-name="紫竹高科" data-code="002058" data-meta="开2 · 10:08 · 炸10:58" data-plate="主板" style="--bg:#2e7d32;--fg:#fff" title="紫竹高科 炸10:58"><b>紫竹高科 炸10:58</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">11:00</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-600103" data-to="" data-logic="光模块+福建国资+造纸｜炸板:13:43｜回封:13:44" data-name="青山纸业" data-code="600103" data-meta="换手板 · 首板 · 开1 · 11:01→13:43 · 炸13:43 · 回13:44" data-plate="主板" style="--bg:#c62828;--fg:#fff" title=""><b>青山纸业</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">11:01</time><em class="r">炸13:43 回13:44 弱</em></button><button type="button" class="c zb" id="s-000823" data-to="" data-logic="冲板未回封｜覆铜板+PCB+光模块+商业航天｜炸×2｜炸板:11:04,13:08｜回封:11:05" data-name="超声电子" data-code="000823" data-meta="开2 · 11:02 · 炸13:08" data-plate="主板" style="--bg:#c62828;--fg:#fff" title=""><b>超声电子</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">11:02</time><em class="r">炸13:08×2</em></button><button type="button" class="c zt" id="s-000586" data-to="" data-logic="光纤光缆+工控光模块+海缆｜回封:11:05" data-name="汇源通信" data-code="000586" data-meta="换手板 · 首板 · 开1 · 11:04→11:05 · 回11:05" data-plate="主板" style="--bg:#c62828;--fg:#fff" title=""><b>汇源通信</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">11:04</time><em class="r">炸×1 回11:05</em></button></td><td class="cell"></td></tr><tr><td class="tm">11:05</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk hf-mk" id="s-000586-reseal" data-to="" data-logic="光纤光缆+工控光模块+海缆｜回封:11:05" data-name="汇源通信" data-code="000586" data-meta="换手板 · 首板 · 开1 · 11:04→11:05 · 回11:05" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="汇源通信 回11:05"><b>汇源通信 回11:05</b></button></td><td class="cell"></td></tr><tr><td class="tm">11:10</td><td class="cell"><button type="button" class="c zb" id="s-688360" data-to="002979" data-logic="冲板未回封｜人形机器人+物理AI+物流装备+智能仓储｜炸×1｜炸板:11:18" data-name="德马科技" data-code="688360" data-meta="→雷赛智能 · 开1 · 11:14 · 炸11:18" data-plate="科创" style="--bg:#2979ff;--fg:#fff" title="→ 雷赛智能"><b>德马科技</b><span class="plate plate-kc">科创</span><i>炸</i><time class="zt-t">11:14</time><em class="r">炸11:18</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zb" id="s-301629" data-to="" data-logic="冲板未回封｜半导体探针台+华为参股+半导体设备｜炸×1｜炸板:13:33" data-name="矽电股份" data-code="301629" data-meta="开1 · 11:10 · 炸13:33" data-plate="创业" style="--bg:#00695c;--fg:#fff" title=""><b>矽电股份</b><span class="plate plate-cy">创业</span><i>炸</i><time class="zt-t">11:10</time><em class="r">炸13:33</em></button></td><td class="cell"><button type="button" class="c zb" id="s-605058" data-to="" data-logic="冲板未回封｜PCB+三季报增长+HDI+AI服务器电源+汽车电子｜炸×2｜炸板:13:08" data-name="澳弘电子" data-code="605058" data-meta="开2 · 11:13 · 炸13:08" data-plate="主板" style="--bg:#c62828;--fg:#fff" title=""><b>澳弘电子</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">11:13</time><em class="r">炸13:08×2</em></button><button type="button" class="c zb" id="s-002579" data-to="" data-logic="冲板未回封｜PCB+先进封装+存储｜炸×4｜炸板:11:22,11:29｜回封:11:23" data-name="中京电子" data-code="002579" data-meta="开4 · 11:14 · 炸11:29" data-plate="主板" style="--bg:#c62828;--fg:#fff" title=""><b>中京电子</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">11:14</time><em class="r">炸11:29×4</em></button></td><td class="cell"></td></tr><tr><td class="tm">11:15</td><td class="cell"><button type="button" class="c mk hf-mk" id="s-003021-reseal" data-to="" data-logic="机器人灵巧手+减速器｜炸板:10:12｜回封:11:17" data-name="兆威机电" data-code="003021" data-meta="换手板 · 2天2板 · 开1 · 09:31→11:16 · 炸10:12 · 回11:17" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="兆威机电 回11:17"><b>兆威机电 回11:17</b></button><button type="button" class="c mk zb-mk" id="s-688360-blast" data-to="" data-logic="冲板未回封｜人形机器人+物理AI+物流装备+智能仓储｜炸×1｜炸板:11:18" data-name="德马科技" data-code="688360" data-meta="→雷赛智能 · 开1 · 11:14 · 炸11:18" data-plate="科创" style="--bg:#2979ff;--fg:#fff" title="德马科技 炸11:18"><b>德马科技 炸11:18</b></button></td><td class="cell"><button type="button" class="c zb" id="s-603160" data-to="" data-logic="冲板未回封｜OpenAI预期+端侧安全+指纹芯片+华为｜炸×1｜炸板:13:33" data-name="汇顶科技" data-code="603160" data-meta="开1 · 11:16 · 炸13:33" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>汇顶科技</b><span class="plate plate-main">主板</span><i>炸</i><time class="zt-t">11:16</time><em class="r">炸13:33</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-600793" data-to="" data-logic="造纸+TAC膜上游+醋酸纤维素+宜宾国资｜炸板:13:13,13:22｜回封:13:13,13:22" data-name="宜宾纸业" data-code="600793" data-meta="换手板 · 首板 · 开3 · 11:19→13:21 · 炸13:22 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>宜宾纸业</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">11:19</time><em class="r">炸13:22×3 回13:22 弱</em></button></td></tr><tr><td class="tm">11:20</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603337-blast" data-to="" data-logic="冲板未回封｜人形机器人+工业缝制机械+智能成套服务商｜炸×3｜炸板:10:20,11:22｜回封:11:21" data-name="杰克科技" data-code="603337" data-meta="→雷赛智能 · 开3 · 09:34 · 炸11:22" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="杰克科技 炸11:22"><b>杰克科技 炸11:22</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">11:25</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002579-blast" data-to="" data-logic="冲板未回封｜PCB+先进封装+存储｜炸×4｜炸板:11:22,11:29｜回封:11:23" data-name="中京电子" data-code="002579" data-meta="开4 · 11:14 · 炸11:29" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="中京电子 炸11:29"><b>中京电子 炸11:29</b></button></td><td class="cell"></td></tr><tr><td class="tm">13:00</td><td class="cell"><button type="button" class="c zt wk" id="s-600592" data-to="" data-logic="人形机器人（关节轴承）+智元机器人+福建+军工+航空轴承" data-name="龙溪股份" data-code="600592" data-meta="换手板 · 首板 · 13:01" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>龙溪股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">13:01</time><em class="r">269万 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt" id="s-002009" data-to="" data-logic="JEPA+银河通用+物理AI（数据采集）+机器人+锂电池回收｜炸板:13:35｜回封:13:35" data-name="天奇股份" data-code="002009" data-meta="换手板 · 首板 · 开1 · 13:02→13:34 · 炸13:35 · 回13:35" data-plate="主板" style="--bg:#ad1457;--fg:#fff" title=""><b>天奇股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">13:02</time><em class="r">炸13:35 回13:35</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt" id="s-002641" data-to="" data-logic="俄乌重建+机器人机械手+光伏+塑料管道" data-name="公元股份" data-code="002641" data-meta="换手板 · 首板 · 13:00" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>公元股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">13:00</time><em class="">1.34亿</em></button></td></tr><tr><td class="tm">13:05</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-605058-blast" data-to="" data-logic="冲板未回封｜PCB+三季报增长+HDI+AI服务器电源+汽车电子｜炸×2｜炸板:13:08" data-name="澳弘电子" data-code="605058" data-meta="开2 · 11:13 · 炸13:08" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="澳弘电子 炸13:08"><b>澳弘电子 炸13:08</b></button><button type="button" class="c mk zb-mk" id="s-000823-blast" data-to="" data-logic="冲板未回封｜覆铜板+PCB+光模块+商业航天｜炸×2｜炸板:11:04,13:08｜回封:11:05" data-name="超声电子" data-code="000823" data-meta="开2 · 11:02 · 炸13:08" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="超声电子 炸13:08"><b>超声电子 炸13:08</b></button></td><td class="cell"></td></tr><tr><td class="tm">13:10</td><td class="cell"><button type="button" class="c zt" id="s-002979" data-to="" data-logic="人形机器人+灵巧手｜炸板:13:25,14:20,14:22｜回封:14:05,14:21,14:24" data-name="雷赛智能" data-code="002979" data-meta="换手板 · 首板 · 开3 · 13:12→14:23 · 炸14:22 · 回14:24" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>雷赛智能</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">13:12</time><em class="r">炸14:22×3 回14:24</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">13:15</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-301391" data-to="" data-logic="昇腾算力+视频图像显示控制" data-name="卡莱特" data-code="301391" data-meta="换手板 · 首板 · 13:19" data-plate="创业" style="--bg:#78909c;--fg:#fff" title=""><b>卡莱特</b><span class="plate plate-cy">创业</span><i>1</i><time class="zt-t">13:19</time><em class="r">2155万 弱</em></button></td></tr><tr><td class="tm">13:20</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002213-blast" data-to="" data-logic="冲板未回封｜存储芯片+钨+锂精矿+机器人+无人驾驶｜炸×1｜炸板:13:24" data-name="大为股份" data-code="002213" data-meta="开1 · 10:46 · 炸13:24" data-plate="主板" style="--bg:#00695c;--fg:#fff" title="大为股份 炸13:24"><b>大为股份 炸13:24</b></button></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-600793-blast" data-to="" data-logic="造纸+TAC膜上游+醋酸纤维素+宜宾国资｜炸板:13:13,13:22｜回封:13:13,13:22" data-name="宜宾纸业" data-code="600793" data-meta="换手板 · 首板 · 开3 · 11:19→13:21 · 炸13:22 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="宜宾纸业 炸13:22"><b>宜宾纸业 炸13:22</b></button><button type="button" class="c mk hf-mk" id="s-600793-reseal" data-to="" data-logic="造纸+TAC膜上游+醋酸纤维素+宜宾国资｜炸板:13:13,13:22｜回封:13:13,13:22" data-name="宜宾纸业" data-code="600793" data-meta="换手板 · 首板 · 开3 · 11:19→13:21 · 炸13:22 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="宜宾纸业 回13:22"><b>宜宾纸业 回13:22</b></button><button type="button" class="c mk zb-mk" id="s-601908-blast" data-to="" data-logic="多晶硅涨价+光伏+电力+半导体设备+稀土永磁+金刚石炉｜炸板:13:21｜回封:13:22" data-name="京运通" data-code="601908" data-meta="换手板 · 首板 · 开1 · 10:47→13:21 · 炸13:21 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="京运通 炸13:21"><b>京运通 炸13:21</b></button><button type="button" class="c mk hf-mk" id="s-601908-reseal" data-to="" data-logic="多晶硅涨价+光伏+电力+半导体设备+稀土永磁+金刚石炉｜炸板:13:21｜回封:13:22" data-name="京运通" data-code="601908" data-meta="换手板 · 首板 · 开1 · 10:47→13:21 · 炸13:21 · 回13:22" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="京运通 回13:22"><b>京运通 回13:22</b></button></td></tr><tr><td class="tm">13:30</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-300508-blast" data-to="" data-logic="灵巧手+机器人+工业互联网+维宏云｜炸板:09:37,13:32｜回封:13:04,14:05" data-name="维宏股份" data-code="300508" data-meta="换手板 · 首板 · 开2 · 09:32→14:04 · 炸13:32 · 回14:05" data-plate="创业" style="--bg:#2979ff;--fg:#fff" title="维宏股份 炸13:32"><b>维宏股份 炸13:32</b></button></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603160-blast" data-to="" data-logic="冲板未回封｜OpenAI预期+端侧安全+指纹芯片+华为｜炸×1｜炸板:13:33" data-name="汇顶科技" data-code="603160" data-meta="开1 · 11:16 · 炸13:33" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="汇顶科技 炸13:33"><b>汇顶科技 炸13:33</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-301629-blast" data-to="" data-logic="冲板未回封｜半导体探针台+华为参股+半导体设备｜炸×1｜炸板:13:33" data-name="矽电股份" data-code="301629" data-meta="开1 · 11:10 · 炸13:33" data-plate="创业" style="--bg:#00695c;--fg:#fff" title="矽电股份 炸13:33"><b>矽电股份 炸13:33</b></button></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">13:35</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002009-blast" data-to="" data-logic="JEPA+银河通用+物理AI（数据采集）+机器人+锂电池回收｜炸板:13:35｜回封:13:35" data-name="天奇股份" data-code="002009" data-meta="换手板 · 首板 · 开1 · 13:02→13:34 · 炸13:35 · 回13:35" data-plate="主板" style="--bg:#ad1457;--fg:#fff" title="天奇股份 炸13:35"><b>天奇股份 炸13:35</b></button><button type="button" class="c mk hf-mk" id="s-002009-reseal" data-to="" data-logic="JEPA+银河通用+物理AI（数据采集）+机器人+锂电池回收｜炸板:13:35｜回封:13:35" data-name="天奇股份" data-code="002009" data-meta="换手板 · 首板 · 开1 · 13:02→13:34 · 炸13:35 · 回13:35" data-plate="主板" style="--bg:#ad1457;--fg:#fff" title="天奇股份 回13:35"><b>天奇股份 回13:35</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">13:40</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002472-blast" data-to="" data-logic="机器人减速器+汽车零部件+高精度齿轮｜炸板:09:44,10:00,11:13,11:17,11:20,11:26,13:07,13:33,13:36,13:40｜回封:09:49,11:12,11:16,11:19,11:21,13:04,13:08,13:35,13:39,14:34" data-name="双环传动" data-code="002472" data-meta="换手板 · 首板 · 开13 · 09:40→14:38 · 炸13:40 · 回14:34" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="双环传动 炸13:40"><b>双环传动 炸13:40</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-600103-blast" data-to="" data-logic="光模块+福建国资+造纸｜炸板:13:43｜回封:13:44" data-name="青山纸业" data-code="600103" data-meta="换手板 · 首板 · 开1 · 11:01→13:43 · 炸13:43 · 回13:44" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="青山纸业 炸13:43"><b>青山纸业 炸13:43</b></button><button type="button" class="c mk hf-mk" id="s-600103-reseal" data-to="" data-logic="光模块+福建国资+造纸｜炸板:13:43｜回封:13:44" data-name="青山纸业" data-code="600103" data-meta="换手板 · 首板 · 开1 · 11:01→13:43 · 炸13:43 · 回13:44" data-plate="主板" style="--bg:#c62828;--fg:#fff" title="青山纸业 回13:44"><b>青山纸业 回13:44</b></button></td><td class="cell"></td></tr><tr><td class="tm">13:45</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603690-blast" data-to="" data-logic="冲板未回封｜半导体湿法设备+供货海力士/长鑫+订单增长｜炸×2｜炸板:13:45" data-name="至纯科技" data-code="603690" data-meta="开2 · 10:18 · 炸13:45" data-plate="主板" style="--bg:#00695c;--fg:#fff" title="至纯科技 炸13:45"><b>至纯科技 炸13:45</b></button></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002692-blast" data-to="" data-logic="拟收购中复碳芯+碳纤维+电缆+半导体+电气设备｜炸板:09:40,09:46,13:46,13:49｜回封:09:45,09:51,13:47,13:53" data-name="远程股份" data-code="002692" data-meta="换手板 · 首板 · 开5 · 09:34→13:52 · 炸13:49 · 回13:53" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="远程股份 炸13:49"><b>远程股份 炸13:49</b></button></td></tr><tr><td class="tm">13:50</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk hf-mk" id="s-002692-reseal" data-to="" data-logic="拟收购中复碳芯+碳纤维+电缆+半导体+电气设备｜炸板:09:40,09:46,13:46,13:49｜回封:09:45,09:51,13:47,13:53" data-name="远程股份" data-code="002692" data-meta="换手板 · 首板 · 开5 · 09:34→13:52 · 炸13:49 · 回13:53" data-plate="主板" style="--bg:#78909c;--fg:#fff" title="远程股份 回13:53"><b>远程股份 回13:53</b></button></td></tr><tr><td class="tm">14:05</td><td class="cell"><button type="button" class="c mk hf-mk" id="s-300508-reseal" data-to="" data-logic="灵巧手+机器人+工业互联网+维宏云｜炸板:09:37,13:32｜回封:13:04,14:05" data-name="维宏股份" data-code="300508" data-meta="换手板 · 首板 · 开2 · 09:32→14:04 · 炸13:32 · 回14:05" data-plate="创业" style="--bg:#2979ff;--fg:#fff" title="维宏股份 回14:05"><b>维宏股份 回14:05</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">14:20</td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002979-blast" data-to="" data-logic="人形机器人+灵巧手｜炸板:13:25,14:20,14:22｜回封:14:05,14:21,14:24" data-name="雷赛智能" data-code="002979" data-meta="换手板 · 首板 · 开3 · 13:12→14:23 · 炸14:22 · 回14:24" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="雷赛智能 炸14:22"><b>雷赛智能 炸14:22</b></button><button type="button" class="c mk hf-mk" id="s-002979-reseal" data-to="" data-logic="人形机器人+灵巧手｜炸板:13:25,14:20,14:22｜回封:14:05,14:21,14:24" data-name="雷赛智能" data-code="002979" data-meta="换手板 · 首板 · 开3 · 13:12→14:23 · 炸14:22 · 回14:24" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="雷赛智能 回14:24"><b>雷赛智能 回14:24</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">14:25</td><td class="cell"></td><td class="cell"><button type="button" class="c zt" id="s-002467" data-to="" data-logic="数字人+海缆+AI应用+CDN+词元+数据中心｜炸板:14:30｜回封:14:30" data-name="二六三" data-code="002467" data-meta="换手板 · 7天5板 · 开3 · 14:28→14:33 · 炸14:30 · 回14:30" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title=""><b>二六三</b><span class="plate plate-main">主板</span><i>5板</i><time class="zt-t">14:28</time><em class="r">炸14:30×3 回14:30</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">14:30</td><td class="cell"><button type="button" class="c mk hf-mk" id="s-002472-reseal" data-to="" data-logic="机器人减速器+汽车零部件+高精度齿轮｜炸板:09:44,10:00,11:13,11:17,11:20,11:26,13:07,13:33,13:36,13:40｜回封:09:49,11:12,11:16,11:19,11:21,13:04,13:08,13:35,13:39,14:34" data-name="双环传动" data-code="002472" data-meta="换手板 · 首板 · 开13 · 09:40→14:38 · 炸13:40 · 回14:34" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title="双环传动 回14:34"><b>双环传动 回14:34</b></button></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-002467-blast" data-to="" data-logic="数字人+海缆+AI应用+CDN+词元+数据中心｜炸板:14:30｜回封:14:30" data-name="二六三" data-code="002467" data-meta="换手板 · 7天5板 · 开3 · 14:28→14:33 · 炸14:30 · 回14:30" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="二六三 炸14:30"><b>二六三 炸14:30</b></button><button type="button" class="c mk hf-mk" id="s-002467-reseal" data-to="" data-logic="数字人+海缆+AI应用+CDN+词元+数据中心｜炸板:14:30｜回封:14:30" data-name="二六三" data-code="002467" data-meta="换手板 · 7天5板 · 开3 · 14:28→14:33 · 炸14:30 · 回14:30" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="二六三 回14:30"><b>二六三 回14:30</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c zt wk" id="s-603098" data-to="" data-logic="BIPV+金属围护+募投项目终止+隆基绿能参股" data-name="森特股份" data-code="603098" data-meta="换手板 · 首板 · 14:32" data-plate="主板" style="--bg:#78909c;--fg:#fff" title=""><b>森特股份</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">14:32</time><em class="r">164万 弱</em></button></td></tr><tr><td class="tm">14:45</td><td class="cell"><button type="button" class="c zt wk" id="s-603040" data-to="" data-logic="机器人+丝杠送样+汽车零部件+汽车底盘" data-name="新坐标" data-code="603040" data-meta="换手板 · 首板 · 14:48" data-plate="主板" style="--bg:#2979ff;--fg:#fff" title=""><b>新坐标</b><span class="plate plate-main">主板</span><i>1</i><time class="zt-t">14:48</time><em class="r">112万 弱</em></button></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr><tr><td class="tm">14:55</td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-603232-blast" data-to="" data-logic="冲板未回封｜AI应用+数据安全+信创+华为鲲鹏｜炸×4｜炸板:10:00,10:08,14:33,14:35,14:58｜回封:10:06,14:31,14:34,14:36" data-name="格尔软件" data-code="603232" data-meta="→二六三 · 开4 · 09:57 · 炸14:58" data-plate="主板" style="--bg:#6a1b9a;--fg:#fff" title="格尔软件 炸14:58"><b>格尔软件 炸14:58</b></button></td><td class="cell"></td><td class="cell"></td><td class="cell"><button type="button" class="c mk zb-mk" id="s-001212-blast" data-to="" data-logic="冲板未回封｜光刻机+高纯石英砂+半导体设备+先进封装｜炸×1｜炸板:14:57" data-name="中旗新材" data-code="001212" data-meta="开1 · 10:19 · 炸14:57" data-plate="主板" style="--bg:#00695c;--fg:#fff" title="中旗新材 炸14:57"><b>中旗新材 炸14:57</b></button></td><td class="cell"></td><td class="cell"></td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="foot">数据来自同花顺封板池与东方财富公开接口；题材列参考韭研公社全天涨停简图。本页为复盘工具，不构成投资建议。</div>
+</div>
+<div class="mask" id="mask"><div class="dlg">
+<h2 id="p-name"></h2><div class="meta" id="p-meta"></div><div class="logic" id="p-logic"></div>
+<button type="button" id="p-close">关闭</button>
+</div></div>
+<script>
+const EDGES = [["300608", "002009", "JEPA接力", "zt"], ["000546", "603399", "锂矿接力", "zt"], ["601777", "300608", "JEPA接力", "zt"], ["603232", "002467", "炸板→AI应用", "zb"], ["688360", "002979", "炸板→人形机器人", "zb"], ["603400", "002979", "炸板→人形机器人", "zb"], ["002576", "300508", "炸板→机器人", "zb"], ["603337", "002979", "炸板→人形机器人", "zb"]];
+const svg = document.getElementById('arrows');
+const stage = document.getElementById('stage');
+const wrap = document.getElementById('wrap');
+
+function offsetIn(el, root){
+  let x=0, y=0, n=el;
+  while(n && n!==root){
+    x += n.offsetLeft;
+    y += n.offsetTop;
+    n = n.offsetParent;
+  }
+  if(n!==root){
+    const sr=root.getBoundingClientRect(), r=el.getBoundingClientRect();
+    return {x:r.left-sr.left, y:r.top-sr.top};
+  }
+  return {x,y};
+}
+function center(el){
+  if(!el) return null;
+  const o = offsetIn(el, stage);
+  return { x: o.x + el.offsetWidth/2, y1: o.y + 3, y2: o.y + el.offsetHeight - 3 };
+}
+function draw(highlight){
+  [...svg.querySelectorAll('.edge,.edge-lab')].forEach(p=>p.remove());
+  const table = document.getElementById('grid');
+  const W = table.offsetWidth;
+  const H = table.offsetHeight;
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.style.width = W + 'px';
+  svg.style.height = H + 'px';
+  EDGES.forEach(([a,b,reason,st], idx)=>{
+    const ea=document.getElementById('s-'+a);
+    const eb=document.getElementById('s-'+b);
+    if(!ea||!eb) return;
+    const A=center(ea), B=center(eb);
+    if(!A||!B) return;
+    const x1=A.x, y1=A.y2, x2=B.x, y2=B.y1;
+    const midY = (y1+y2)/2;
+    const bend = ((idx % 5) - 2) * 10;
+    const mx = (x1+x2)/2 + bend;
+    const my = midY + bend * 0.4;
+    const d = 'M'+x1+','+y1+' C'+x1+','+my+' '+x2+','+my+' '+x2+','+y2;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d', d);
+    p.setAttribute('class','edge');
+    p.setAttribute('data-a', a);
+    p.setAttribute('data-b', b);
+    const hi = !highlight || highlight===a || highlight===b;
+    const zb = st==='zb';
+    const xx = st==='x';
+    const stroke = zb ? '#ff9100' : (xx ? '#00e5ff' : '#ffea00');
+    p.setAttribute('stroke', stroke);
+    p.setAttribute('stroke-width', hi ? 2.6 : 1.1);
+    p.setAttribute('fill','none');
+    p.setAttribute('opacity', hi ? 0.95 : 0.18);
+    p.setAttribute('marker-end', zb ? 'url(#ahz)' : (xx ? 'url(#ahx)' : 'url(#ah)'));
+    if(zb) p.setAttribute('stroke-dasharray','6 4');
+    svg.appendChild(p);
+    const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('class','edge-lab');
+    t.setAttribute('x', mx);
+    t.setAttribute('y', my - 4);
+    t.setAttribute('text-anchor','middle');
+    t.setAttribute('opacity', hi ? 1 : 0.25);
+    t.textContent = reason;
+    svg.appendChild(t);
+  });
+}
+let hi=null;
+document.querySelectorAll('.c').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ hi=el.dataset.code; draw(hi); });
+  el.addEventListener('mouseleave',()=>{ hi=null; draw(null); });
+  el.addEventListener('click',()=>{
+    document.getElementById('p-name').textContent=el.dataset.name+'（'+el.dataset.code+'）';
+    const plateTxt = el.dataset.plate ? ('板别：'+el.dataset.plate+' · ') : '';
+    document.getElementById('p-meta').textContent=plateTxt+el.dataset.meta;
+    const rel = EDGES.filter(e=>e[0]===el.dataset.code || e[1]===el.dataset.code)
+      .map(e=>{
+        const other = e[0]===el.dataset.code ? e[1] : e[0];
+        const o = document.getElementById('s-'+other);
+        const on = o ? o.dataset.name : other;
+        const dir = e[0]===el.dataset.code ? '→' : '←';
+        return dir+' '+on+'｜'+e[2];
+      });
+    const base = el.dataset.logic;
+    const sep = String.fromCharCode(10);
+    document.getElementById('p-logic').textContent = rel.length
+      ? (base + sep + sep + '盘口关系：' + sep + rel.join(sep))
+      : base;
+    document.getElementById('mask').classList.add('on');
+  });
+});
+document.getElementById('p-close').onclick=()=>document.getElementById('mask').classList.remove('on');
+document.getElementById('mask').onclick=e=>{if(e.target.id==='mask') e.currentTarget.classList.remove('on');};
+window.addEventListener('resize',()=>draw(hi));
+requestAnimationFrame(()=>draw(null));
+setTimeout(()=>draw(null), 100);
+/* PAN: left/middle mouse drag pans #wrap scroll; threshold keeps card clicks */
+(function(){
+  const THRESH = 5;
+  let active = false;
+  let panned = false;
+  let sx = 0, sy = 0, sl = 0, st = 0;
+  function onMove(e){
+    if(!active) return;
+    const dx = e.clientX - sx;
+    const dy = e.clientY - sy;
+    if(!panned && (Math.abs(dx) > THRESH || Math.abs(dy) > THRESH)){
+      panned = true;
+      wrap.classList.add('is-panning');
+    }
+    if(panned){
+      wrap.scrollLeft = sl - dx;
+      wrap.scrollTop = st - dy;
+      e.preventDefault();
+    }
+  }
+  function onUp(){
+    if(!active) return;
+    active = false;
+    wrap.classList.remove('is-panning');
+    window.removeEventListener('mousemove', onMove, true);
+    window.removeEventListener('mouseup', onUp, true);
+    if(panned){
+      const block = (ev)=>{
+        ev.preventDefault();
+        ev.stopPropagation();
+        wrap.removeEventListener('click', block, true);
+      };
+      wrap.addEventListener('click', block, true);
+      setTimeout(()=>wrap.removeEventListener('click', block, true), 0);
+    }
+  }
+  wrap.addEventListener('mousedown', (e)=>{
+    if(e.button !== 0 && e.button !== 1) return;
+    if(e.target.closest && e.target.closest('a,input,textarea,select,option,.zoombar,.dlg')) return;
+    active = true;
+    panned = false;
+    sx = e.clientX; sy = e.clientY;
+    sl = wrap.scrollLeft; st = wrap.scrollTop;
+    if(e.button === 1) e.preventDefault();
+    window.addEventListener('mousemove', onMove, true);
+    window.addEventListener('mouseup', onUp, true);
+  });
+  wrap.addEventListener('dragstart', (e)=>{ if(panned || active) e.preventDefault(); });
+})();
+
+/* ZOOM_JS_START */
+/* 默认比例：把矩阵自然宽度缩进视口（不超过 100%，不低于 20%）。
+   竖向放不下时预留滚动条宽度，避免重置后比例跳动；若仍溢出则再减 1%。
+   重置回到该比例。放大/缩小对齐到 10% 刻度。Ctrl/⌘+滚轮以光标为中心缩放。范围 20%–200%。
+   缩放用 CSS zoom 作用在 #stage 上，表格与 SVG 箭头同一层一起变，吸顶表头仍相对滚动区固定。 */
+(function(){
+  const MIN_Z = 0.2, MAX_Z = 2;
+  const table = document.getElementById('grid');
+  const pctEl = document.getElementById('zoom-pct');
+  const btnIn = document.getElementById('zoom-in');
+  const btnOut = document.getElementById('zoom-out');
+  const btnReset = document.getElementById('zoom-reset');
+  let zoom = 1;
+  let userZoomed = false;
+  let fitting = false;
+
+  function roundZ(z){
+    return Math.min(MAX_Z, Math.max(MIN_Z, Math.round(z * 100) / 100));
+  }
+  function padBox(){
+    const cs = getComputedStyle(wrap);
+    return {
+      l: parseFloat(cs.paddingLeft) || 0,
+      t: parseFloat(cs.paddingTop) || 0,
+      x: (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
+    };
+  }
+  function applyScaleClass(){
+    stage.classList.toggle('is-scaled', Math.abs(zoom - 1) > 0.001);
+  }
+  function naturalSize(){
+    const prevZoom = stage.style.zoom;
+    const scaled = stage.classList.contains('is-scaled');
+    stage.style.zoom = '1';
+    stage.classList.add('is-scaled');
+    const size = {w: table.offsetWidth, h: table.offsetHeight};
+    stage.style.zoom = prevZoom;
+    stage.classList.toggle('is-scaled', scaled);
+    return size;
+  }
+  function defaultZoom(){
+    const size = naturalSize();
+    if (!size.w) return 1;
+    const cs = getComputedStyle(wrap);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const gutter = Math.max(0, wrap.offsetWidth - wrap.clientWidth);
+    const base = wrap.clientWidth + gutter;
+    let avail = Math.max(1, base - padX - 2);
+    let fit = Math.min(1, avail / size.w);
+    if (size.h * fit + padY > wrap.clientHeight + 1) {
+      avail = Math.max(1, avail - (gutter > 2 ? gutter : 16));
+      fit = Math.min(1, avail / size.w);
+    }
+    const z = Math.floor(fit * 100 + 1e-6) / 100;
+    return Math.min(MAX_Z, Math.max(MIN_Z, z));
+  }
+  function applyDefault(resetScroll){
+    if (fitting) return;
+    fitting = true;
+    userZoomed = false;
+    setZoom(defaultZoom(), null, false);
+    let guard = 0;
+    while (wrap.scrollWidth > wrap.clientWidth + 1 && zoom > MIN_Z + 0.001 && guard < 8) {
+      setZoom((Math.round(zoom * 100) - 1) / 100, null, false);
+      guard++;
+    }
+    if (resetScroll) {
+      wrap.scrollLeft = 0;
+      wrap.scrollTop = 0;
+    }
+    userZoomed = false;
+    fitting = false;
+  }
+  function updateUi(){
+    pctEl.textContent = Math.round(zoom * 100) + '%';
+    btnOut.disabled = zoom <= MIN_Z + 0.001;
+    btnIn.disabled = zoom >= MAX_Z - 0.001;
+  }
+  function setZoom(next, anchor, fromUser){
+    const prev = zoom || 1;
+    next = roundZ(next);
+    const rect = wrap.getBoundingClientRect();
+    const vx = anchor ? (anchor.clientX - rect.left) : (wrap.clientWidth / 2);
+    const vy = anchor ? (anchor.clientY - rect.top) : (wrap.clientHeight / 2);
+    const pad = padBox();
+    const localX = (wrap.scrollLeft + vx - pad.l) / prev;
+    const localY = (wrap.scrollTop + vy - pad.t) / prev;
+    zoom = next;
+    if (fromUser) userZoomed = true;
+    stage.style.zoom = String(zoom);
+    applyScaleClass();
+    draw(typeof hi === 'undefined' ? null : hi);
+    const maxL = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+    const maxT = Math.max(0, wrap.scrollHeight - wrap.clientHeight);
+    wrap.scrollLeft = Math.min(maxL, Math.max(0, localX * zoom + pad.l - vx));
+    wrap.scrollTop = Math.min(maxT, Math.max(0, localY * zoom + pad.t - vy));
+    updateUi();
+  }
+
+  function stepZoom(dir){
+    const pct = Math.round(zoom * 100);
+    const nextPct = dir > 0
+      ? Math.min(MAX_Z * 100, Math.ceil((pct + 1) / 10) * 10)
+      : Math.max(MIN_Z * 100, Math.floor((pct - 1) / 10) * 10);
+    setZoom(nextPct / 100, null, true);
+  }
+  btnOut.addEventListener('click', function(){ stepZoom(-1); });
+  btnIn.addEventListener('click', function(){ stepZoom(1); });
+  btnReset.addEventListener('click', function(){ applyDefault(true); });
+
+  document.addEventListener('wheel', function(e){
+    if (!e.ctrlKey && !e.metaKey) return;
+    const mask = document.getElementById('mask');
+    if (mask && mask.classList.contains('on')) return;
+    e.preventDefault();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= wrap.clientHeight || 800;
+    const factor = Math.exp(-dy * 0.0015);
+    setZoom(zoom * factor, {clientX: e.clientX, clientY: e.clientY}, true);
+  }, {passive: false, capture: true});
+
+  let pinch = null;
+  function pinchDist(touches){
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.hypot(dx, dy) || 1;
+  }
+  wrap.addEventListener('touchstart', function(e){
+    if (e.touches.length === 2) pinch = {d: pinchDist(e.touches), z: zoom};
+  }, {passive: true});
+  wrap.addEventListener('touchmove', function(e){
+    if (!(e.touches.length === 2 && pinch)) return;
+    e.preventDefault();
+    const d = pinchDist(e.touches);
+    setZoom(pinch.z * (d / pinch.d), {
+      clientX: (e.touches[0].clientX + e.touches[1].clientX) / 2,
+      clientY: (e.touches[0].clientY + e.touches[1].clientY) / 2
+    }, true);
+  }, {passive: false});
+  wrap.addEventListener('touchend', function(){ pinch = null; }, {passive: true});
+  wrap.addEventListener('touchcancel', function(){ pinch = null; }, {passive: true});
+
+  window.addEventListener('resize', function(){
+    if (!userZoomed) applyDefault(false);
+  });
+
+  applyDefault(false);
+})();
+/* ZOOM_JS_END */
+</script>
+</body></html>
