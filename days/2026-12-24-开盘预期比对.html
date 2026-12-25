@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>2026-12-24 开盘预期比对表</title>
+<style>
+:root{
+  --bg:#050505;
+  --panel:#111114;
+  --panel-2:#18181c;
+  --text:#f4f4f4;
+  --muted:#9a9a9a;
+  --line:#2c2c30;
+  --gold:#ffd54f;
+  --zt:#69f0ae;
+  --zb:#ff9100;
+  --wk:#ffd54f;
+  --hf:#69f0ae;
+  --xline:#00e5ff;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:13px/1.45 "Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page{height:100vh;display:grid;grid-template-rows:auto 1fr auto;position:relative}
+.head{
+  padding:10px 18px 12px;
+  background:linear-gradient(180deg,#16140f 0%,#111114 100%);
+  border-bottom:1px solid var(--line);
+  box-shadow:inset 0 2px 0 var(--gold);
+}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.brand{
+  color:var(--gold);text-decoration:none;font-weight:750;letter-spacing:.12em;
+  font-size:12px;display:inline-flex;align-items:center;gap:8px;
+}
+.brand i{
+  display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:2px;
+  box-shadow:0 0 8px rgba(255,213,79,.7);
+}
+.top-meta{color:#888;font-size:12px}
+.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;font-weight:750;letter-spacing:.03em;color:#fff}
+h1 .wd{margin-left:8px;font-size:14px;font-weight:600;color:#aaa}
+.h-stats{display:flex;gap:8px}
+.h-stat{
+  min-width:76px;text-align:center;
+  background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;
+  padding:7px 12px 6px;
+}
+.h-stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;font-weight:800;line-height:1.1}
+.h-stat span{display:block;font-size:10px;letter-spacing:.12em;color:#999;margin-top:3px}
+.h-stat.zt b{color:var(--zt)}
+.h-stat.zb b{color:var(--zb)}
+.h-stat.wk b{color:var(--wk)}
+.sub{display:none}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#eee;font-weight:600}
+.lg i{width:10px;height:10px;border-radius:2px;border:1px solid rgba(255,255,255,.45);flex-shrink:0}
+.leg-label{color:#777;font-size:11px;letter-spacing:.1em;margin-left:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px;color:#aaa}
+.key .k{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #2a2a2a;border-radius:999px;padding:2px 9px;background:#0a0a0a;
+}
+.key b{font-weight:700;color:#eee}
+.foot{
+  padding:7px 18px;font-size:11px;color:#777;line-height:1.45;
+  border-top:1px solid var(--line);background:#0c0c0c;
+}
+.wrap{overflow:auto;padding:10px 12px;min-height:0;position:relative;background:var(--bg);cursor:grab}
+.wrap.is-panning{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.wrap.is-panning *{cursor:grabbing!important}
+#stage{position:relative;display:inline-block;min-width:100%}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;background:#111114;position:relative;z-index:1}
+th,td{border:1px solid #2c2c30;padding:5px 6px;vertical-align:top}
+th{
+  background:#18181c;color:#fff;position:sticky;top:0;z-index:3;
+  font-size:12px;min-width:148px;max-width:200px;border-bottom:1px solid #444;
+  letter-spacing:.02em;
+}
+th .arr{display:block;font-weight:500;color:var(--gold);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+td.tm{
+  position:sticky;left:0;background:#121814;color:var(--zt);font-weight:800;
+  z-index:2;white-space:nowrap;min-width:52px;border-right:2px solid #1b5e20;
+  font-variant-numeric:tabular-nums;
+}
+.c{display:flex;align-items:center;gap:4px;width:100%;margin:0 0 5px;padding:6px 7px;border-radius:6px;border:2px solid #000;background:var(--bg);color:var(--fg);cursor:pointer;font:inherit;font-weight:700;flex-wrap:nowrap}
+.c b{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.c i{font-style:normal;font-size:10px;background:#000;color:#ffd54f;padding:0 3px;border-radius:2px}
+.c .plate{font-style:normal;font-size:10px;font-weight:900;padding:1px 4px;border-radius:3px;border:1px solid #fff;letter-spacing:.02em;flex-shrink:0}
+.c .plate-main{background:#1565c0;color:#fff}
+.c .plate-cy{background:#ff6d00;color:#000}
+.c .plate-kc{background:#aa00ff;color:#fff}
+.c .plate-bj{background:#546e7a;color:#fff}
+.plate-leg{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:2px}
+.plate-leg .pl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#eee}
+.plate-leg .pl span{font-size:10px;font-weight:900;padding:1px 5px;border-radius:3px;border:1px solid #fff}
+.plate-leg .pl .plate-main{background:#1565c0;color:#fff}
+.plate-leg .pl .plate-cy{background:#ff6d00;color:#000}
+.plate-leg .pl .plate-kc{background:#aa00ff;color:#fff}
+.plate-leg .pl .plate-bj{background:#546e7a;color:#fff}
+.c.zt{border-style:solid;border-width:2px;border-color:#000;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.c.zb{border-style:dashed;border-width:4px;border-color:#111;box-shadow:0 0 0 2px #ffe082,0 0 0 5px #ff6d00,inset 0 0 0 1px rgba(0,0,0,.28);filter:none;opacity:1;background-image:repeating-linear-gradient(-45deg,transparent 0,transparent 5px,rgba(0,0,0,.16) 5px,rgba(0,0,0,.16) 10px)}
+.c.wk{outline:3px solid #ffd54f;outline-offset:1px}
+.c.mk{padding:2px 5px;margin:0 0 3px;font-size:10px;font-weight:800;width:auto;gap:2px;align-items:center}
+.c.mk b{font-size:10px;flex:1;text-align:left}
+.c.zb-mk{border-style:dashed;border-width:3px;border-color:#111;background:#3d2800;color:#ffea00;box-shadow:0 0 0 1px #ffe082,0 0 0 3px #ff6d00}
+.c.hf-mk{border-style:solid;border-width:2px;border-color:#00e676;background:#003d1f;color:#b9f6ca;box-shadow:0 0 0 1px #69f0ae}
+.c time,.c .zt-t{flex-shrink:0;font-style:normal;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.03em;background:#111;color:#ffe082;padding:0 4px;border-radius:2px;border:1px solid #ffe082;line-height:1.4;white-space:nowrap}
+.c.zb time,.c.zb .zt-t{color:#fff176;border-color:#ff9100}
+.c em{font-style:normal;font-size:10px;background:#000;color:#fff;padding:0 3px;border-radius:2px}
+.c em.r{background:#ffd54f;color:#000;font-weight:900}
+.c:hover{filter:brightness(1.15);z-index:5}
+#arrows{position:absolute;left:0;top:0;pointer-events:none;z-index:4;overflow:visible}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:40;padding:16px;backdrop-filter:blur(4px)}
+.mask.on{display:flex}
+.dlg{width:min(460px,100%);background:#161616;border:1px solid #3a3a3a;border-radius:14px;padding:16px 18px;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+.dlg h2{margin:0 0 4px;font-size:17px;color:#fff;font-weight:750}
+.dlg .meta{color:var(--gold);font-size:12px;margin-bottom:10px}
+.dlg .logic{background:#0a0a0a;border:1px solid #2a2a2a;border-radius:10px;padding:12px;line-height:1.6;white-space:pre-wrap;color:#eee}
+.dlg button{margin-top:12px;width:100%;padding:9px;border:0;border-radius:999px;background:var(--gold);color:#111;font-weight:800;cursor:pointer;font-size:13px}
+.dlg button:hover{filter:brightness(1.06)}
+.edge-lab{font:10px/1.2 "Segoe UI","PingFang SC",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+@media (max-width:720px){
+  .head{padding:8px 12px 10px}
+  h1{font-size:18px}
+  .h-stat{min-width:64px;padding:6px 8px 5px}
+  .h-stat b{font-size:18px}
+}
+
+/* ZOOM_CSS_START */
+.zoombar{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #2c2c30;flex-wrap:wrap}
+.zoombar button{appearance:none;background:#1a1a1a;color:#f4f4f4;border:1px solid #3a3a3a;border-radius:999px;font:inherit;font-weight:700;font-size:12px;cursor:pointer;min-height:32px;padding:4px 12px;line-height:1.1}
+.zoombar button:hover{border-color:#ffd54f;color:#ffd54f}
+.zoombar button:disabled{opacity:.35;cursor:default;filter:none;border-color:#3a3a3a;color:#f4f4f4}
+.zoombar button:focus-visible{outline:2px solid #ffd54f;outline-offset:2px}
+#zoom-pct{min-width:56px;text-align:center;font-weight:800;color:#ffd54f;font-size:13px;font-variant-numeric:tabular-nums;background:#0a0a0a;border:1px solid #2a2a2a;border-radius:999px;padding:6px 10px}
+.zoom-hint{color:#888;font-size:11px;font-weight:600}
+#stage.is-scaled{min-width:0}
+#stage.is-scaled > table{min-width:max-content;width:max-content}
+.wrap{touch-action:pan-x pan-y}
+/* ZOOM_CSS_END */
+
+.xc-preview-note{margin:0 0 10px;padding:8px 12px;border:1px solid #ffe082;background:#2a2308;color:#ffe082;font-weight:800;font-size:13px}
+.xc-table tr.xc-out td{background:#101014;color:#b0bec5;text-align:left;font-size:12px;font-weight:700;padding:6px 10px}
+
+</style><style>
+.exp-wrap{display:flex;align-items:center;gap:4px;margin:-2px 0 6px;padding:0 2px}
+.exp-wrap span{font-size:10px;font-weight:800;color:#ffe082;flex-shrink:0}
+.exp-wrap input.exp{flex:1;min-width:0;width:100%;box-sizing:border-box;border:1px solid #ffe082;border-radius:4px;background:#1b1608;color:#fff8e1;font:700 11px/1.3 inherit;padding:3px 5px}
+.exp-wrap input.exp::placeholder{color:#bcaaa4;font-weight:600}
+.exp-tools{display:inline-flex;align-items:center;gap:8px;margin-left:8px}
+.exp-tools button{border:1px solid #ffe082;background:#1b1608;color:#ffe082;border-radius:4px;font:700 12px/1 inherit;padding:4px 8px;cursor:pointer}
+.exp-tools em{font-style:normal;color:#ffe082;font-size:12px}
+
+/* EXP_RES_BADGE_START：比对结果做成大号实心色块 */
+.exp-res{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;width:0;min-width:100%;max-width:100%;margin:3px 0 7px;padding:4px 4px 5px;border-radius:6px;border:2px solid #555;background:#0d0d10;color:#bdbdbd;text-align:center;line-height:1.15;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.exp-res .rv{display:block;font-size:17px;font-weight:900;letter-spacing:1px;line-height:1.2}
+.exp-res .rp{display:block;font-size:14px;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.exp-res .rn{display:block;font-size:11px;font-weight:700;line-height:1.25;opacity:.95}
+.exp-res.r-pending{display:block;color:#cfcfcf;background:#16161a;border:1px dashed #8a8a8a;font-size:12px;font-weight:800;padding:3px 4px;letter-spacing:.5px}
+.exp-res.r-hi{color:#fff;background:#e53935;border-color:#fff;box-shadow:0 0 0 2px #000,0 0 10px rgba(255,23,68,.75);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.exp-res.r-ok{color:#111;background:#ffea00;border-color:#fff;box-shadow:0 0 0 2px #000,0 0 10px rgba(255,234,0,.7)}
+.exp-res.r-lo{color:#fff;background:#00a152;border-color:#fff;box-shadow:0 0 0 2px #000,0 0 10px rgba(0,230,118,.7);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.exp-res.r-none{color:#fff;background:#37474f;border-color:#cfd8dc;box-shadow:0 0 0 2px #000}
+.exp-res.r-none .rv{font-size:15px}
+.exp-key{display:inline-flex;align-items:center;gap:4px}
+.exp-key i{font-style:normal;display:inline-block;min-width:18px;padding:1px 5px;border-radius:4px;border:1.5px solid #fff;font-weight:900;font-size:12px;text-align:center;line-height:1.3}
+.exp-key i.k-hi{background:#e53935;color:#fff}
+.exp-key i.k-ok{background:#ffea00;color:#111;border-color:#fff}
+.exp-key i.k-lo{background:#00a152;color:#fff}
+.exp-key b{font-weight:900}
+/* EXP_RES_BADGE_END */
+</style><style>
+/* EXP_CMP_TABLE_CSS_START */
+.exp-cmp{display:block;width:100%;margin:0 0 14px;padding:12px 12px 4px;background:#0b0b0e;border:1px solid #2c2c30;border-top:3px solid #ffd54f;border-radius:10px;cursor:auto}
+.xc-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 10px}
+.xc-head h2{margin:0;font-size:19px;font-weight:800;color:#fff;letter-spacing:.03em}
+.xc-head h2 small{margin-left:8px;font-size:12px;font-weight:600;color:#aaa;letter-spacing:0}
+.xc-sum{display:flex;gap:6px;flex-wrap:wrap}
+.xs{display:inline-block;padding:3px 10px;border-radius:6px;font-size:13px;font-weight:900;border:2px solid #fff}
+.xs-pend{background:#16161a;color:#cfcfcf;border:1px dashed #8a8a8a}
+.xs-hi{background:#e53935;color:#fff}.xs-ok{background:#ffea00;color:#111}.xs-lo{background:#00a152;color:#fff}.xs-none{background:#37474f;color:#fff}
+.xc-legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;font-weight:700;color:#eee}
+.xc-legend i{font-style:normal;display:inline-block;min-width:18px;padding:1px 5px;margin-right:4px;border-radius:4px;border:1.5px solid #fff;text-align:center;font-weight:900}
+.xc-legend .xc-note{color:#999;font-weight:600}
+.xb-hi{background:#e53935;color:#fff}.xb-ok{background:#ffea00;color:#111}.xb-lo{background:#00a152;color:#fff}
+table.xc-table{width:100%;min-width:0;max-width:1180px;border-collapse:separate;border-spacing:0;background:#111114;table-layout:auto}
+.xc-table th,.xc-table td{border:1px solid #2c2c30;padding:5px 10px;vertical-align:middle;text-align:center}
+.xc-table th{position:static;background:#1d1d22;color:#fff;font-size:13px;font-weight:800;min-width:0;max-width:none;border-bottom:2px solid #555;letter-spacing:.04em}
+.xc-table th:nth-child(6){color:#ffe082}
+.xc-table td.xc-n{color:#777;font-size:12px;width:40px;font-variant-numeric:tabular-nums}
+.xc-table td.xc-code{font-variant-numeric:tabular-nums;color:#cfd8dc;font-weight:700;width:80px}
+.xc-table td.xc-name{font-weight:800;color:#fff;font-size:14px;text-align:left;white-space:nowrap}
+.xc-st{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;padding:0 4px;border-radius:3px;background:#1b5e20;color:#b9f6ca;vertical-align:middle}
+.xc-st.zb{background:#3d2800;color:#ffea00;border:1px dashed #ff9100}
+.xc-table td.xc-theme{white-space:nowrap;color:#eee;font-weight:700;text-align:left}
+.xc-theme i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;border:1px solid rgba(255,255,255,.45);vertical-align:middle}
+.xc-table td.xc-time{font-variant-numeric:tabular-nums;color:#ffe082;font-weight:800}
+.xc-table tr.xc-grp td{background:#16161a;text-align:left;font-weight:900;font-size:14px;color:#fff;padding:6px 10px;border-left:6px solid var(--tc)}
+.xc-grp i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--tc);margin-right:8px;vertical-align:-1px;border:1px solid rgba(255,255,255,.5)}
+.xc-grp span{margin-left:8px;font-size:11px;color:#aaa;font-weight:700}
+.xc-table td.xc-exp{white-space:nowrap;width:190px}
+.xc-box{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:34px;padding:3px 14px;border:3px solid #ffe082;border-radius:6px;background:#1b1608;color:#fff59d;font-size:18px;font-weight:900;letter-spacing:1px;line-height:1.2;box-shadow:inset 0 0 0 1px #000,0 0 0 1px rgba(255,224,130,.25);font-variant-numeric:tabular-nums}
+.xc-box.xc-local{border-color:#00e5ff;color:#e0f7fa;background:#06202a}
+.xc-dft{display:block;font-style:normal;font-size:10px;color:#9e9e9e;margin-top:2px;font-weight:700}
+.xc-pend{display:inline-block;padding:3px 8px;border:1px dashed #777;border-radius:5px;color:#bdbdbd;font-size:12px;font-weight:700;white-space:nowrap}
+.xc-open b{font-size:17px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.xc-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:128px;min-height:34px;padding:3px 12px;border-radius:6px;border:2px solid #fff;font-size:17px;font-weight:900;letter-spacing:1px;line-height:1.2;white-space:nowrap}
+.xc-badge.xb-pending{background:#16161a;color:#cfcfcf;border:1px dashed #8a8a8a;font-size:12px;font-weight:800;letter-spacing:.5px}
+.xc-badge.xb-hi{background:#e53935;color:#fff;box-shadow:0 0 0 2px #000,0 0 10px rgba(255,23,68,.7)}
+.xc-badge.xb-ok{background:#ffea00;color:#111;box-shadow:0 0 0 2px #000,0 0 10px rgba(255,234,0,.6)}
+.xc-badge.xb-lo{background:#00a152;color:#fff;box-shadow:0 0 0 2px #000,0 0 10px rgba(0,230,118,.6)}
+.xc-badge.xb-none{background:#37474f;color:#fff}
+.xc-badge small{display:block;font-size:11px;font-weight:700;letter-spacing:0;opacity:.95}
+.xc-table tbody tr.xc-row:hover td{background:#1a1a20}
+.xc-tl-title{margin:14px 0 6px;font-size:15px;font-weight:800;color:#ffd54f;letter-spacing:.04em}
+/* 卡片下的结果行改回较矮的提示，避免拉长时间轴；大色块放在上方比对表 */
+#grid .exp-res{display:block;margin:1px 0 5px;padding:1px 3px;border-radius:4px;border-width:1px;font-size:10px;font-weight:700;line-height:1.3;box-shadow:none;text-shadow:none}
+#grid .exp-res .rv{display:inline;font-size:11px;letter-spacing:0}
+#grid .exp-res .rp{display:inline;font-size:10px;margin-left:3px}
+#grid .exp-res .rn{display:inline;font-size:10px;margin-left:3px}
+#grid .exp-res.r-pending{font-size:10px;padding:1px 3px}
+#grid .exp-res.r-hi,#grid .exp-res.r-ok,#grid .exp-res.r-lo,#grid .exp-res.r-none{border-width:1px}
+@media (max-width:720px){.xc-table th,.xc-table td{padding:4px 5px}.xc-box{min-width:64px;font-size:15px;padding:2px 8px}.xc-badge{min-width:90px;font-size:14px}}
+
+/* 高于预期、低于预期：比对结果这一格整格铺色。符合预期同样整格铺黄，避免一列里两种样子。 */
+.xc-table td.xc-res{padding:0;height:1px}
+.xc-table td.xc-res .xc-badge{display:flex;width:100%;height:100%;min-width:0;min-height:48px;border-radius:0;border:none;box-shadow:none;box-sizing:border-box}
+.xc-table td.xc-res .xc-badge.xb-pending{border:none;background:transparent}
+.xc-table td.xc-res .xc-badge.xb-hi{background:#e53935;color:#fff}
+.xc-table td.xc-res .xc-badge.xb-lo{background:#00a152;color:#fff}
+.xc-table td.xc-res .xc-badge.xb-ok{background:#ffea00;color:#111}
+.xc-table td.xc-res .xc-badge.xb-none{background:#37474f;color:#fff}
+
+/* 高于预期：整行（序号到比对结果）铺红；低于预期：整行铺绿。预期方框保留金色边框和深色底，保证看得清。符合预期只把「比对结果」格铺黄；不判定只把结果格铺灰。 */
+.xc-table tbody tr.xc-row.xr-hi td, .xc-table tbody tr.xc-row.xr-hi:hover td{background:#d32f2f;color:#fff}
+.xc-table tbody tr.xc-row.xr-lo td, .xc-table tbody tr.xc-row.xr-lo:hover td{background:#00893f;color:#fff}
+.xc-table tr.xr-hi td.xc-time, .xc-table tr.xr-lo td.xc-time,
+.xc-table tr.xr-hi td.xc-code, .xc-table tr.xr-lo td.xc-code,
+.xc-table tr.xr-hi td.xc-n, .xc-table tr.xr-lo td.xc-n{color:#fff}
+.xc-table tr.xr-hi .xc-dft, .xc-table tr.xr-lo .xc-dft{color:#fff;opacity:.92}
+.xc-table tr.xr-hi .xc-box, .xc-table tr.xr-lo .xc-box{background:#1b1608;color:#fff59d;border-color:#ffe082;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.xc-table tr.xr-hi .xc-box.xc-local, .xc-table tr.xr-lo .xc-box.xc-local{background:#06202a;color:#e0f7fa;border-color:#00e5ff}
+.xc-table tr.xr-hi .xc-st, .xc-table tr.xr-lo .xc-st{box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.xc-table tr.xr-hi td.xc-res .xc-badge.xb-hi, .xc-table tr.xr-lo td.xc-res .xc-badge.xb-lo{background:transparent;color:#fff}
+/* EXP_CMP_TABLE_CSS_END */
+</style><style>
+/* TWO_PAGE_NAV_START */
+.pg-nav{display:inline-flex;align-items:center;gap:8px;margin:0 4px;padding:7px 16px;border-radius:8px;background:#ffd54f;color:#111!important;font-size:15px;font-weight:900;text-decoration:none!important;border:2px solid #fff;box-shadow:0 0 0 2px #000,0 0 12px rgba(255,213,79,.55);letter-spacing:.03em;white-space:nowrap}
+.pg-nav:hover{background:#ffe082}
+.pg-nav.back{background:#00e5ff;box-shadow:0 0 0 2px #000,0 0 12px rgba(0,229,255,.5)}
+.pg-tabs{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
+.pg-tabs a{padding:4px 12px;border-radius:6px;border:2px solid #555;color:#ddd;text-decoration:none;font-size:13px;font-weight:800}
+.pg-tabs a.on{background:#ffd54f;color:#111;border-color:#fff}
+/* TWO_PAGE_NAV_END */
+</style><style>.page{height:auto;min-height:100vh}html,body{height:auto}</style></head><body data-expect-day="2026-12-24">
+<div class="page">
+<div class="head">
+<div class="topbar">
+<a class="brand" href="https://vincent-karina.github.io/zt-timeline/"><i></i>涨停时间轴</a>
+<div class="top-meta">开盘预期比对表 · 单独页面</div>
+</div>
+<div class="title-row">
+<h1>2026年12月24日<span class="wd">周四</span><span class="pg-tabs"><a href="2026-12-24.html">涨停时间轴</a><a class="on" href="2026-12-24-开盘预期比对.html">开盘预期比对表</a></span></h1>
+<div class="h-stats">
+<div class="h-stat zt"><b>63</b><span>封板</span></div>
+<div class="h-stat zb"><b>22</b><span>炸板</span></div>
+<div class="h-stat wk"><b>33</b><span>弱封单</span></div>
+</div>
+</div>
+<div class="leg"><span class="lg"><i style="background:#2979ff"></i>机器人 40</span><span class="lg"><i style="background:#006064"></i>网络安全 9</span><span class="lg"><i style="background:#c2185b"></i>医疗医药 5</span><span class="lg"><i style="background:#ff6d00"></i>大消费 2</span><span class="lg"><i style="background:#78909c"></i>其他 29</span><span class="leg-label">板别</span><span class="plate-leg" title="按 A 股代码板别"><span class="pl"><span class="plate-main">主板</span>75</span><span class="pl"><span class="plate-cy">创业</span>6</span><span class="pl"><span class="plate-kc">科创</span>3</span><span class="pl"><span class="plate-bj">北证</span>1</span></span></div>
+<div class="key">
+<span class="k"><b style="color:#fff">实心</b>涨停封板</span>
+<span class="k"><b style="color:#ff9100">虚线</b>炸板未回封</span>
+<span class="k"><b style="color:#ffd54f">黄框</b>弱封单&lt;3000万</span>
+<span class="k"><b style="color:#ffd54f">黄线</b>同列接力</span>
+<span class="k"><b style="color:#ff9100">橙虚线</b>炸板关联</span>
+<span class="k"><b style="color:#00e5ff">青线</b>跨列共享逻辑</span>
+<span class="k"><b style="color:#ff9100">炸</b>/<b style="color:#69f0ae">回</b>分时标记</span>
+<span class="k exp-key" title="开盘预期比对结果"><b>开盘预期比对：</b><i class="k-hi">红</i>高于预期 <i class="k-ok">黄</i>符合预期 <i class="k-lo">绿</i>低于预期</span>
+<a class="pg-nav back" href="2026-12-24.html">← 返回涨停时间轴</a><span class="k">本页只放开盘预期比对表</span>
+</div>
+
+</div>
+<div class="wrap" id="wrap" style="cursor:auto">
+<!-- EXP_CMP_TABLE_START -->
+<div class="xc-preview-note">分组来自同花顺自选：主线、支线、跷跷板、大分歧、观测工具（2026-12-25 09:26 读取）。数据是 12月24日这张比对表，对照 12月25日集合竞价。</div>
+<section class="exp-cmp" id="exp-cmp" aria-label="开盘预期比对表">
+<div class="xc-head">
+<h2>开盘预期比对表 <small>主板 75 只 · 次日 2026-12-25 集合竞价</small></h2>
+<div class="xc-sum" id="xc-sum"><span class="xs xs-hi">高于预期 17</span><span class="xs xs-ok">符合预期 23</span><span class="xs xs-lo">低于预期 18</span><span class="xs xs-none">不判定 17</span></div>
+<div class="xc-legend"><span><i class="xb-hi">红</i>高于预期</span><span><i class="xb-ok">黄</i>符合预期</span><span><i class="xb-lo">绿</i>低于预期</span><span class="xc-note">未填的按低开；按同花顺自选分组排列。同一只股票如果在多个分组里，各组都列一次</span></div>
+</div>
+<table class="xc-table"><thead><tr><th>#</th><th>代码</th><th>名称</th><th>题材</th><th>封板时间</th><th>开盘预期</th><th>次日开盘</th><th>比对结果</th></tr></thead><tbody>
+<tr class="xc-grp"><td colspan="8" style="--tc:#ff1744"><i></i>主线<span>比对表内 34 只 · 同花顺该组共 34 只</span></td></tr>
+<tr class="xc-row" data-code="601777"><td class="xc-n">1</td><td class="xc-code">601777</td><td class="xc-name">千里科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="601777" data-default="一字">一字</span></td><td class="xc-open" data-code="601777"><b>-2.93%</b></td><td class="xc-res" data-code="601777"><span class="xc-badge xb-none">不判定<small>未开在涨停价</small></span></td></tr>
+<tr class="xc-row xr-hi" data-code="002101"><td class="xc-n">2</td><td class="xc-code">002101</td><td class="xc-name">广东鸿图<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:31</td><td class="xc-exp"><span class="xc-box" data-code="002101" data-default="2到4">2到4</span></td><td class="xc-open" data-code="002101"><b>+10.01%</b></td><td class="xc-res" data-code="002101"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="001326"><td class="xc-n">3</td><td class="xc-code">001326</td><td class="xc-name">联域股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:31</td><td class="xc-exp"><span class="xc-box" data-code="001326" data-default="2到4">2到4</span></td><td class="xc-open" data-code="001326"><b>+2.14%</b></td><td class="xc-res" data-code="001326"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603348"><td class="xc-n">4</td><td class="xc-code">603348</td><td class="xc-name">文灿股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:33</td><td class="xc-exp"><span class="xc-box" data-code="603348" data-default="2到4">2到4</span></td><td class="xc-open" data-code="603348"><b>+2.13%</b></td><td class="xc-res" data-code="603348"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002903"><td class="xc-n">5</td><td class="xc-code">002903</td><td class="xc-name">宇环数控<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:33</td><td class="xc-exp"><span class="xc-box" data-code="002903" data-default="2到4">2到4</span></td><td class="xc-open" data-code="002903"><b>+3.23%</b></td><td class="xc-res" data-code="002903"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="000837"><td class="xc-n">6</td><td class="xc-code">000837</td><td class="xc-name">秦川机床<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:34</td><td class="xc-exp"><span class="xc-box" data-code="000837" data-default="2到4">2到4</span></td><td class="xc-open" data-code="000837"><b>+9.98%</b></td><td class="xc-res" data-code="000837"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="002347"><td class="xc-n">7</td><td class="xc-code">002347</td><td class="xc-name">泰尔股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:34</td><td class="xc-exp"><span class="xc-box" data-code="002347" data-default="2到4">2到4</span></td><td class="xc-open" data-code="002347"><b>0.00%</b></td><td class="xc-res" data-code="002347"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002292"><td class="xc-n">8</td><td class="xc-code">002292</td><td class="xc-name">奥飞娱乐<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:33</td><td class="xc-exp"><span class="xc-box" data-code="002292" data-default="2">2</span></td><td class="xc-open" data-code="002292"><b>+9.73%</b></td><td class="xc-res" data-code="002292"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="603926"><td class="xc-n">9</td><td class="xc-code">603926</td><td class="xc-name">铁流股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:36</td><td class="xc-exp"><span class="xc-box" data-code="603926" data-default="2">2</span></td><td class="xc-open" data-code="603926"><b>+4.76%</b></td><td class="xc-res" data-code="603926"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="000026"><td class="xc-n">10</td><td class="xc-code">000026</td><td class="xc-name">飞亚达<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:37</td><td class="xc-exp"><span class="xc-box" data-code="000026" data-default="2">2</span></td><td class="xc-open" data-code="000026"><b>+3.13%</b></td><td class="xc-res" data-code="000026"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="002708"><td class="xc-n">11</td><td class="xc-code">002708</td><td class="xc-name">光洋股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:37</td><td class="xc-exp"><span class="xc-box" data-code="002708" data-default="2到4">2到4</span></td><td class="xc-open" data-code="002708"><b>+3.22%</b></td><td class="xc-res" data-code="002708"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603028"><td class="xc-n">12</td><td class="xc-code">603028</td><td class="xc-name">赛福天<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:38</td><td class="xc-exp"><span class="xc-box" data-code="603028" data-default="2到4">2到4</span></td><td class="xc-open" data-code="603028"><b>+2.57%</b></td><td class="xc-res" data-code="603028"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="603626"><td class="xc-n">13</td><td class="xc-code">603626</td><td class="xc-name">科森科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:41</td><td class="xc-exp"><span class="xc-box" data-code="603626" data-default="0到2">0到2</span></td><td class="xc-open" data-code="603626"><b>+4.34%</b></td><td class="xc-res" data-code="603626"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="001339"><td class="xc-n">14</td><td class="xc-code">001339</td><td class="xc-name">智微智能<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:44</td><td class="xc-exp"><span class="xc-box" data-code="001339" data-default="2到4">2到4</span></td><td class="xc-open" data-code="001339"><b>+2.09%</b></td><td class="xc-res" data-code="001339"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002472"><td class="xc-n">15</td><td class="xc-code">002472</td><td class="xc-name">双环传动<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:48</td><td class="xc-exp"><span class="xc-box" data-code="002472" data-default="0到2">0到2</span></td><td class="xc-open" data-code="002472"><b>+3.34%</b></td><td class="xc-res" data-code="002472"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="603270"><td class="xc-n">16</td><td class="xc-code">603270</td><td class="xc-name">金帝股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:50</td><td class="xc-exp"><span class="xc-box" data-code="603270" data-default="0">0</span></td><td class="xc-open" data-code="603270"><b>-0.99%</b></td><td class="xc-res" data-code="603270"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002126"><td class="xc-n">17</td><td class="xc-code">002126</td><td class="xc-name">银轮股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:54</td><td class="xc-exp"><span class="xc-box" data-code="002126" data-default="0">0</span></td><td class="xc-open" data-code="002126"><b>-0.04%</b></td><td class="xc-res" data-code="002126"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="603337"><td class="xc-n">18</td><td class="xc-code">603337</td><td class="xc-name">杰克科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:56</td><td class="xc-exp"><span class="xc-box" data-code="603337" data-default="2">2</span></td><td class="xc-open" data-code="603337"><b>+0.50%</b></td><td class="xc-res" data-code="603337"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002164"><td class="xc-n">19</td><td class="xc-code">002164</td><td class="xc-name">宁波东力<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:00</td><td class="xc-exp"><span class="xc-box" data-code="002164" data-default="2">2</span></td><td class="xc-open" data-code="002164"><b>+4.19%</b></td><td class="xc-res" data-code="002164"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="600114"><td class="xc-n">20</td><td class="xc-code">600114</td><td class="xc-name">东睦股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:08</td><td class="xc-exp"><span class="xc-box" data-code="600114" data-default="2">2</span></td><td class="xc-open" data-code="600114"><b>+1.78%</b></td><td class="xc-res" data-code="600114"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002979"><td class="xc-n">21</td><td class="xc-code">002979</td><td class="xc-name">雷赛智能<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:12</td><td class="xc-exp"><span class="xc-box" data-code="002979" data-default="平开">平开</span></td><td class="xc-open" data-code="002979"><b>+2.42%</b></td><td class="xc-res" data-code="002979"><span class="xc-badge xb-none">不判定<small>平开</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="002870"><td class="xc-n">22</td><td class="xc-code">002870</td><td class="xc-name">香山股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:13</td><td class="xc-exp"><span class="xc-box" data-code="002870" data-default="2">2</span></td><td class="xc-open" data-code="002870"><b>-1.30%</b></td><td class="xc-res" data-code="002870"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="603915"><td class="xc-n">23</td><td class="xc-code">603915</td><td class="xc-name">国茂股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:21</td><td class="xc-exp"><span class="xc-box" data-code="603915" data-default="3">3</span></td><td class="xc-open" data-code="603915"><b>+1.65%</b></td><td class="xc-res" data-code="603915"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row" data-code="603009"><td class="xc-n">24</td><td class="xc-code">603009</td><td class="xc-name">北特科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:23</td><td class="xc-exp"><span class="xc-box" data-code="603009" data-default="3">3</span></td><td class="xc-open" data-code="603009"><b>+3.50%</b></td><td class="xc-res" data-code="603009"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="000700"><td class="xc-n">25</td><td class="xc-code">000700</td><td class="xc-name">模塑科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:25</td><td class="xc-exp"><span class="xc-box" data-code="000700" data-default="平开">平开</span></td><td class="xc-open" data-code="000700"><b>+5.41%</b></td><td class="xc-res" data-code="000700"><span class="xc-badge xb-none">不判定<small>平开</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="603112"><td class="xc-n">26</td><td class="xc-code">603112</td><td class="xc-name">华翔股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:26</td><td class="xc-exp"><span class="xc-box" data-code="603112" data-default="2">2</span></td><td class="xc-open" data-code="603112"><b>-0.04%</b></td><td class="xc-res" data-code="603112"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="600376"><td class="xc-n">27</td><td class="xc-code">600376</td><td class="xc-name">首开股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:30</td><td class="xc-exp"><span class="xc-box" data-code="600376" data-default="2">2</span></td><td class="xc-open" data-code="600376"><b>-3.42%</b></td><td class="xc-res" data-code="600376"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="603135"><td class="xc-n">28</td><td class="xc-code">603135</td><td class="xc-name">中重科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:45</td><td class="xc-exp"><span class="xc-box" data-code="603135" data-default="2">2</span></td><td class="xc-open" data-code="603135"><b>-0.77%</b></td><td class="xc-res" data-code="603135"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row" data-code="002681"><td class="xc-n">29</td><td class="xc-code">002681</td><td class="xc-name">奋达科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:46</td><td class="xc-exp"><span class="xc-box" data-code="002681" data-default="低开">低开</span></td><td class="xc-open" data-code="002681"><b>-2.96%</b></td><td class="xc-res" data-code="002681"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="605288"><td class="xc-n">30</td><td class="xc-code">605288</td><td class="xc-name">凯迪股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:46</td><td class="xc-exp"><span class="xc-box" data-code="605288" data-default="0到2">0到2</span></td><td class="xc-open" data-code="605288"><b>0.00%</b></td><td class="xc-res" data-code="605288"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="003033"><td class="xc-n">31</td><td class="xc-code">003033</td><td class="xc-name">征和工业<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">10:52</td><td class="xc-exp"><span class="xc-box" data-code="003033" data-default="2">2</span></td><td class="xc-open" data-code="003033"><b>-0.85%</b></td><td class="xc-res" data-code="003033"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row" data-code="603580"><td class="xc-n">32</td><td class="xc-code">603580</td><td class="xc-name">艾艾精工<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">11:07</td><td class="xc-exp"><span class="xc-box" data-code="603580" data-default="低开">低开</span></td><td class="xc-open" data-code="603580"><b>+2.06%</b></td><td class="xc-res" data-code="603580"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="600579"><td class="xc-n">33</td><td class="xc-code">600579</td><td class="xc-name">中化装备<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">11:13</td><td class="xc-exp"><span class="xc-box" data-code="600579" data-default="低开">低开</span></td><td class="xc-open" data-code="600579"><b>+0.30%</b></td><td class="xc-res" data-code="600579"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="603662"><td class="xc-n">34</td><td class="xc-code">603662</td><td class="xc-name">柯力传感<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">13:30</td><td class="xc-exp"><span class="xc-box" data-code="603662" data-default="0到2">0到2</span></td><td class="xc-open" data-code="603662"><b>-1.44%</b></td><td class="xc-res" data-code="603662"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-grp"><td colspan="8" style="--tc:#ff9100"><i></i>支线<span>比对表内 15 只 · 同花顺该组共 15 只</span></td></tr>
+<tr class="xc-row" data-code="002104"><td class="xc-n">35</td><td class="xc-code">002104</td><td class="xc-name">恒宝股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002104" data-default="一字">一字</span></td><td class="xc-open" data-code="002104"><b>+9.99%</b></td><td class="xc-res" data-code="002104"><span class="xc-badge xb-none">不判定<small>开在涨停价</small></span></td></tr>
+<tr class="xc-row" data-code="002212"><td class="xc-n">36</td><td class="xc-code">002212</td><td class="xc-name">天融信<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002212" data-default="一字">一字</span></td><td class="xc-open" data-code="002212"><b>+10.00%</b></td><td class="xc-res" data-code="002212"><span class="xc-badge xb-none">不判定<small>开在涨停价</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="603106"><td class="xc-n">37</td><td class="xc-code">603106</td><td class="xc-name">恒银科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:31</td><td class="xc-exp"><span class="xc-box" data-code="603106" data-default="2到4">2到4</span></td><td class="xc-open" data-code="603106"><b>-4.74%</b></td><td class="xc-res" data-code="603106"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="003040"><td class="xc-n">38</td><td class="xc-code">003040</td><td class="xc-name">楚天龙<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:36</td><td class="xc-exp"><span class="xc-box" data-code="003040" data-default="4">4</span></td><td class="xc-open" data-code="003040"><b>+2.41%</b></td><td class="xc-res" data-code="003040"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002017"><td class="xc-n">39</td><td class="xc-code">002017</td><td class="xc-name">东信和平<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:58</td><td class="xc-exp"><span class="xc-box" data-code="002017" data-default="2">2</span></td><td class="xc-open" data-code="002017"><b>+9.87%</b></td><td class="xc-res" data-code="002017"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002232"><td class="xc-n">40</td><td class="xc-code">002232</td><td class="xc-name">启明信息<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">11:28</td><td class="xc-exp"><span class="xc-box" data-code="002232" data-default="2">2</span></td><td class="xc-open" data-code="002232"><b>+7.01%</b></td><td class="xc-res" data-code="002232"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="600571"><td class="xc-n">41</td><td class="xc-code">600571</td><td class="xc-name">信雅达<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">14:22</td><td class="xc-exp"><span class="xc-box" data-code="600571" data-default="0到2">0到2</span></td><td class="xc-open" data-code="600571"><b>-5.59%</b></td><td class="xc-res" data-code="600571"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002005"><td class="xc-n">42</td><td class="xc-code">002005</td><td class="xc-name">德豪润达<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002005" data-default="-6">-6</span></td><td class="xc-open" data-code="002005"><b>-4.17%</b></td><td class="xc-res" data-code="002005"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="002969"><td class="xc-n">43</td><td class="xc-code">002969</td><td class="xc-name">嘉美包装<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002969" data-default="一字">一字</span></td><td class="xc-open" data-code="002969"><b>+4.86%</b></td><td class="xc-res" data-code="002969"><span class="xc-badge xb-none">不判定<small>未开在涨停价</small></span></td></tr>
+<tr class="xc-row" data-code="603221"><td class="xc-n">44</td><td class="xc-code">603221</td><td class="xc-name">爱丽家居<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="603221" data-default="一字">一字</span></td><td class="xc-open" data-code="603221"><b>+1.41%</b></td><td class="xc-res" data-code="603221"><span class="xc-badge xb-none">不判定<small>未开在涨停价</small></span></td></tr>
+<tr class="xc-row xr-hi" data-code="600293"><td class="xc-n">45</td><td class="xc-code">600293</td><td class="xc-name">三峡新材<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="600293" data-default="0到2">0到2</span></td><td class="xc-open" data-code="600293"><b>+3.63%</b></td><td class="xc-res" data-code="600293"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="603284"><td class="xc-n">46</td><td class="xc-code">603284</td><td class="xc-name">林平发展<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="603284" data-default="0到-2">0到-2</span></td><td class="xc-open" data-code="603284"><b>+1.99%</b></td><td class="xc-res" data-code="603284"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="000985"><td class="xc-n">47</td><td class="xc-code">000985</td><td class="xc-name">大庆华科<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">10:30</td><td class="xc-exp"><span class="xc-box" data-code="000985" data-default="低开">低开</span></td><td class="xc-open" data-code="000985"><b>+9.85%</b></td><td class="xc-res" data-code="000985"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="603113"><td class="xc-n">48</td><td class="xc-code">603113</td><td class="xc-name">金能科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">10:59</td><td class="xc-exp"><span class="xc-box" data-code="603113" data-default="2">2</span></td><td class="xc-open" data-code="603113"><b>+4.46%</b></td><td class="xc-res" data-code="603113"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="000628"><td class="xc-n">49</td><td class="xc-code">000628</td><td class="xc-name">高新发展<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">13:24</td><td class="xc-exp"><span class="xc-box" data-code="000628" data-default="3">3</span></td><td class="xc-open" data-code="000628"><b>-0.90%</b></td><td class="xc-res" data-code="000628"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-grp"><td colspan="8" style="--tc:#00e5ff"><i></i>跷跷板<span>比对表内 8 只 · 同花顺该组共 24 只</span></td></tr>
+<tr class="xc-row" data-code="603122"><td class="xc-n">50</td><td class="xc-code">603122</td><td class="xc-name">合富中国<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:34</td><td class="xc-exp"><span class="xc-box" data-code="603122" data-default="4">4</span></td><td class="xc-open" data-code="603122"><b>+4.98%</b></td><td class="xc-res" data-code="603122"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="603755"><td class="xc-n">51</td><td class="xc-code">603755</td><td class="xc-name">日辰股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#ff6d00"></i>大消费</td><td class="xc-time">10:00</td><td class="xc-exp"><span class="xc-box" data-code="603755" data-default="-2到-4">-2到-4</span></td><td class="xc-open" data-code="603755"><b>+2.99%</b></td><td class="xc-res" data-code="603755"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="600721"><td class="xc-n">52</td><td class="xc-code">600721</td><td class="xc-name">百花医药<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#c2185b"></i>医疗医药</td><td class="xc-time">10:09</td><td class="xc-exp"><span class="xc-box" data-code="600721" data-default="2">2</span></td><td class="xc-open" data-code="600721"><b>+1.89%</b></td><td class="xc-res" data-code="600721"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603976"><td class="xc-n">53</td><td class="xc-code">603976</td><td class="xc-name">正川股份<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#c2185b"></i>医疗医药</td><td class="xc-time">10:20</td><td class="xc-exp"><span class="xc-box" data-code="603976" data-default="平开">平开</span></td><td class="xc-open" data-code="603976"><b>+1.98%</b></td><td class="xc-res" data-code="603976"><span class="xc-badge xb-none">不判定<small>平开</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="002172"><td class="xc-n">54</td><td class="xc-code">002172</td><td class="xc-name">澳洋健康<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#c2185b"></i>医疗医药</td><td class="xc-time">13:21</td><td class="xc-exp"><span class="xc-box" data-code="002172" data-default="2">2</span></td><td class="xc-open" data-code="002172"><b>-3.18%</b></td><td class="xc-res" data-code="002172"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="002724"><td class="xc-n">55</td><td class="xc-code">002724</td><td class="xc-name">海洋王<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">13:24</td><td class="xc-exp"><span class="xc-box" data-code="002724" data-default="2">2</span></td><td class="xc-open" data-code="002724"><b>-2.60%</b></td><td class="xc-res" data-code="002724"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002086"><td class="xc-n">56</td><td class="xc-code">002086</td><td class="xc-name">东方海洋<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#ff6d00"></i>大消费</td><td class="xc-time">14:02</td><td class="xc-exp"><span class="xc-box" data-code="002086" data-default="-4">-4</span></td><td class="xc-open" data-code="002086"><b>+0.66%</b></td><td class="xc-res" data-code="002086"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="002872"><td class="xc-n">57</td><td class="xc-code">002872</td><td class="xc-name">天圣制药<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#c2185b"></i>医疗医药</td><td class="xc-time">14:42</td><td class="xc-exp"><span class="xc-box" data-code="002872" data-default="0到2">0到2</span></td><td class="xc-open" data-code="002872"><b>-1.28%</b></td><td class="xc-res" data-code="002872"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-out"><td colspan="8">同花顺「跷跷板」里、但不在这张主板比对表的 16 只：海汽集团、凯撒旅业、峨眉山A、云南旅游、曲江文旅、张家界、西藏旅游、西安饮食、良品铺子、来伊份、安记食品、石药景峰、红太阳、红四方、黑芝麻、同庆楼</td></tr>
+<tr class="xc-grp"><td colspan="8" style="--tc:#d500f9"><i></i>大分歧<span>比对表内 5 只 · 同花顺该组共 6 只</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002017"><td class="xc-n">58</td><td class="xc-code">002017</td><td class="xc-name">东信和平<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:58</td><td class="xc-exp"><span class="xc-box" data-code="002017" data-default="2">2</span></td><td class="xc-open" data-code="002017"><b>+9.87%</b></td><td class="xc-res" data-code="002017"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="603106"><td class="xc-n">59</td><td class="xc-code">603106</td><td class="xc-name">恒银科技<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:31</td><td class="xc-exp"><span class="xc-box" data-code="603106" data-default="2到4">2到4</span></td><td class="xc-open" data-code="603106"><b>-4.74%</b></td><td class="xc-res" data-code="603106"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="600571"><td class="xc-n">60</td><td class="xc-code">600571</td><td class="xc-name">信雅达<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">14:22</td><td class="xc-exp"><span class="xc-box" data-code="600571" data-default="0到2">0到2</span></td><td class="xc-open" data-code="600571"><b>-5.59%</b></td><td class="xc-res" data-code="600571"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-lo" data-code="002724"><td class="xc-n">61</td><td class="xc-code">002724</td><td class="xc-name">海洋王<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">13:24</td><td class="xc-exp"><span class="xc-box" data-code="002724" data-default="2">2</span></td><td class="xc-open" data-code="002724"><b>-2.60%</b></td><td class="xc-res" data-code="002724"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002005"><td class="xc-n">62</td><td class="xc-code">002005</td><td class="xc-name">德豪润达<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002005" data-default="-6">-6</span></td><td class="xc-open" data-code="002005"><b>-4.17%</b></td><td class="xc-res" data-code="002005"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-out"><td colspan="8">同花顺「大分歧」里、但不在这张主板比对表的 1 只：三六零</td></tr>
+<tr class="xc-grp"><td colspan="8" style="--tc:#ffd54f"><i></i>观测工具<span>比对表内 2 只 · 同花顺该组共 13 只</span></td></tr>
+<tr class="xc-row xr-hi" data-code="002086"><td class="xc-n">63</td><td class="xc-code">002086</td><td class="xc-name">东方海洋<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#ff6d00"></i>大消费</td><td class="xc-time">14:02</td><td class="xc-exp"><span class="xc-box" data-code="002086" data-default="-4">-4</span></td><td class="xc-open" data-code="002086"><b>+0.66%</b></td><td class="xc-res" data-code="002086"><span class="xc-badge xb-hi">高于预期</span></td></tr>
+<tr class="xc-row" data-code="000573"><td class="xc-n">64</td><td class="xc-code">000573</td><td class="xc-name">粤宏远A<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">09:39</td><td class="xc-exp"><span class="xc-box" data-code="000573" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="000573"><b>+2.58%</b></td><td class="xc-res" data-code="000573"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-out"><td colspan="8">同花顺「观测工具」里、但不在这张主板比对表的 11 只：苏州银行、九阳股份、常山北明、峨眉山A、西安饮食、电科网安、二六三、神州信息、电科芯片、格尔软件、浙大网新</td></tr>
+<tr class="xc-grp"><td colspan="8" style="--tc:#78909c"><i></i>未归入以上五组<span>17 只</span></td></tr>
+<tr class="xc-row xr-lo" data-code="601005"><td class="xc-n">65</td><td class="xc-code">601005</td><td class="xc-name">重庆钢铁<span class="xc-st">封板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">13:14</td><td class="xc-exp"><span class="xc-box" data-code="601005" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="601005"><b>-5.61%</b></td><td class="xc-res" data-code="601005"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row" data-code="002918"><td class="xc-n">66</td><td class="xc-code">002918</td><td class="xc-name">蒙娜丽莎<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:25</td><td class="xc-exp"><span class="xc-box" data-code="002918" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002918"><b>-4.87%</b></td><td class="xc-res" data-code="002918"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row xr-lo" data-code="001278"><td class="xc-n">67</td><td class="xc-code">001278</td><td class="xc-name">一彬科技<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="001278" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="001278"><b>-10.02%</b></td><td class="xc-res" data-code="001278"><span class="xc-badge xb-lo">低于预期</span></td></tr>
+<tr class="xc-row" data-code="002440"><td class="xc-n">68</td><td class="xc-code">002440</td><td class="xc-name">闰土股份<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="002440" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002440"><b>+0.19%</b></td><td class="xc-res" data-code="002440"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="603530"><td class="xc-n">69</td><td class="xc-code">603530</td><td class="xc-name">神马电力<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:30</td><td class="xc-exp"><span class="xc-box" data-code="603530" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="603530"><b>-0.89%</b></td><td class="xc-res" data-code="603530"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002474"><td class="xc-n">70</td><td class="xc-code">002474</td><td class="xc-name">榕基软件<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:37</td><td class="xc-exp"><span class="xc-box" data-code="002474" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002474"><b>+0.70%</b></td><td class="xc-res" data-code="002474"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="600446"><td class="xc-n">71</td><td class="xc-code">600446</td><td class="xc-name">金证股份<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:39</td><td class="xc-exp"><span class="xc-box" data-code="600446" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="600446"><b>+0.39%</b></td><td class="xc-res" data-code="600446"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="003043"><td class="xc-n">72</td><td class="xc-code">003043</td><td class="xc-name">华亚智能<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:46</td><td class="xc-exp"><span class="xc-box" data-code="003043" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="003043"><b>-2.02%</b></td><td class="xc-res" data-code="003043"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="600135"><td class="xc-n">73</td><td class="xc-code">600135</td><td class="xc-name">乐凯胶片<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">09:46</td><td class="xc-exp"><span class="xc-box" data-code="600135" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="600135"><b>-0.31%</b></td><td class="xc-res" data-code="600135"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002935"><td class="xc-n">74</td><td class="xc-code">002935</td><td class="xc-name">天奥电子<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">09:51</td><td class="xc-exp"><span class="xc-box" data-code="002935" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002935"><b>-1.27%</b></td><td class="xc-res" data-code="002935"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="002850"><td class="xc-n">75</td><td class="xc-code">002850</td><td class="xc-name">科达利<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:27</td><td class="xc-exp"><span class="xc-box" data-code="002850" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002850"><b>-0.80%</b></td><td class="xc-res" data-code="002850"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603685"><td class="xc-n">76</td><td class="xc-code">603685</td><td class="xc-name">晨丰科技<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">10:41</td><td class="xc-exp"><span class="xc-box" data-code="603685" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="603685"><b>+1.15%</b></td><td class="xc-res" data-code="603685"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="000559"><td class="xc-n">77</td><td class="xc-code">000559</td><td class="xc-name">万向钱潮<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:45</td><td class="xc-exp"><span class="xc-box" data-code="000559" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="000559"><b>-0.96%</b></td><td class="xc-res" data-code="000559"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603997"><td class="xc-n">78</td><td class="xc-code">603997</td><td class="xc-name">继峰股份<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">10:48</td><td class="xc-exp"><span class="xc-box" data-code="603997" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="603997"><b>-0.17%</b></td><td class="xc-res" data-code="603997"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="600850"><td class="xc-n">79</td><td class="xc-code">600850</td><td class="xc-name">电科数字<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#006064"></i>网络安全</td><td class="xc-time">11:19</td><td class="xc-exp"><span class="xc-box" data-code="600850" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="600850"><b>+1.59%</b></td><td class="xc-res" data-code="600850"><span class="xc-badge xb-none">不判定<small>落在空档</small></span></td></tr>
+<tr class="xc-row" data-code="002021"><td class="xc-n">80</td><td class="xc-code">002021</td><td class="xc-name">中捷资源<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#2979ff"></i>机器人</td><td class="xc-time">11:22</td><td class="xc-exp"><span class="xc-box" data-code="002021" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="002021"><b>-1.71%</b></td><td class="xc-res" data-code="002021"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+<tr class="xc-row" data-code="603297"><td class="xc-n">81</td><td class="xc-code">603297</td><td class="xc-name">永新光学<span class="xc-st zb">炸板</span></td><td class="xc-theme"><i style="background:#78909c"></i>其他</td><td class="xc-time">13:59</td><td class="xc-exp"><span class="xc-box" data-code="603297" data-default="低开">低开</span><em class="xc-dft" title="未填，按「没填的全是低开」记为低开">未填·按低开</em></td><td class="xc-open" data-code="603297"><b>-1.00%</b></td><td class="xc-res" data-code="603297"><span class="xc-badge xb-ok">符合预期</span></td></tr>
+</tbody></table>
+
+</section>
+<!-- EXP_CMP_TABLE_END -->
+</div>
+<div class="foot">数据来自同花顺封板池与东方财富公开接口；题材列参考韭研公社全天涨停简图。本页为复盘工具，不构成投资建议。</div>
+</div>
+<datalist id="exp-levels"><option value="深水区开"></option><option value="低开"></option><option value="平开"></option><option value="高开"></option><option value="大高开"></option></datalist>
+<script>
+(function(){
+  const day = document.body.dataset.expectDay || '';
+  const key = 'zt-open-expect:' + day;
+  const inputs = [...document.querySelectorAll('input.exp')];
+  function load(){
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e) { saved = {}; }
+    inputs.forEach(inp => { if(saved[inp.dataset.code]) inp.value = saved[inp.dataset.code]; });
+    mark();
+  }
+  function dump(){
+    const out = {};
+    inputs.forEach(inp => { const v = inp.value.trim(); if(v) out[inp.dataset.code] = v; });
+    return out;
+  }
+  function save(){
+    localStorage.setItem(key, JSON.stringify(dump()));
+    mark();
+  }
+  function mark(){
+    const n = Object.keys(dump()).length;
+    const el = document.getElementById('exp-count');
+    if(el) el.textContent = '已填 ' + n + ' / ' + inputs.length;
+  }
+  inputs.forEach(inp => {
+    inp.addEventListener('input', save);
+    inp.addEventListener('mousedown', e => e.stopPropagation());
+    inp.addEventListener('click', e => e.stopPropagation());
+  });
+  const btn = document.getElementById('exp-copy');
+  if(btn){
+    btn.addEventListener('click', async () => {
+      const saved = dump();
+      const lines = ['开盘预期 ' + day];
+      inputs.forEach(inp => {
+        const v = (saved[inp.dataset.code] || '').trim();
+        if(!v) return;
+        lines.push(inp.dataset.code + '\t' + inp.dataset.name + '\t' + v);
+      });
+      const text = lines.join('\n');
+      try { await navigator.clipboard.writeText(text); btn.textContent = '已复制'; }
+      catch(e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove(); btn.textContent = '已复制';
+      }
+      setTimeout(()=>{ btn.textContent = '复制已填预期'; }, 1500);
+    });
+  }
+  load();
+})();
+</script>
+<script>window.ZT_NEXT_OPEN = {"date": "2026-12-25", "pct": {}};</script>
+<script type="application/json" id="zt-expect-result">{"date":"2026-12-25","results":{"002104":{"pct":9.99,"verdict":"不判定","note":"开在涨停价"},"002212":{"pct":10.0,"verdict":"不判定","note":"开在涨停价"},"002005":{"pct":-4.17,"verdict":"高于预期","note":""},"002969":{"pct":4.86,"verdict":"不判定","note":"未开在涨停价"},"603221":{"pct":1.41,"verdict":"不判定","note":"未开在涨停价"},"002101":{"pct":10.01,"verdict":"高于预期","note":""},"001326":{"pct":2.14,"verdict":"符合预期","note":""},"002903":{"pct":3.23,"verdict":"符合预期","note":""},"603348":{"pct":2.13,"verdict":"符合预期","note":""},"000837":{"pct":9.98,"verdict":"高于预期","note":""},"002347":{"pct":0.0,"verdict":"低于预期","note":""},"603106":{"pct":-4.74,"verdict":"低于预期","note":""},"601777":{"pct":-2.93,"verdict":"不判定","note":"未开在涨停价"},"600293":{"pct":3.63,"verdict":"高于预期","note":""},"603284":{"pct":1.99,"verdict":"高于预期","note":""},"002292":{"pct":9.73,"verdict":"高于预期","note":""},"603122":{"pct":4.98,"verdict":"符合预期","note":""},"603926":{"pct":4.76,"verdict":"高于预期","note":""},"000026":{"pct":3.13,"verdict":"高于预期","note":""},"002708":{"pct":3.22,"verdict":"符合预期","note":""},"603028":{"pct":2.57,"verdict":"符合预期","note":""},"003040":{"pct":2.41,"verdict":"低于预期","note":""},"603626":{"pct":4.34,"verdict":"高于预期","note":""},"001339":{"pct":2.09,"verdict":"符合预期","note":""},"002472":{"pct":3.34,"verdict":"高于预期","note":""},"603270":{"pct":-0.99,"verdict":"符合预期","note":""},"002126":{"pct":-0.04,"verdict":"符合预期","note":""},"603337":{"pct":0.5,"verdict":"低于预期","note":""},"002017":{"pct":9.87,"verdict":"高于预期","note":""},"002164":{"pct":4.19,"verdict":"高于预期","note":""},"603755":{"pct":2.99,"verdict":"高于预期","note":""},"600114":{"pct":1.78,"verdict":"符合预期","note":""},"600721":{"pct":1.89,"verdict":"符合预期","note":""},"002979":{"pct":2.42,"verdict":"不判定","note":"平开"},"002870":{"pct":-1.3,"verdict":"低于预期","note":""},"603915":{"pct":1.65,"verdict":"低于预期","note":""},"603009":{"pct":3.5,"verdict":"符合预期","note":""},"603976":{"pct":1.98,"verdict":"不判定","note":"平开"},"000700":{"pct":5.41,"verdict":"不判定","note":"平开"},"603112":{"pct":-0.04,"verdict":"低于预期","note":""},"600376":{"pct":-3.42,"verdict":"低于预期","note":""},"000985":{"pct":9.85,"verdict":"高于预期","note":""},"603135":{"pct":-0.77,"verdict":"低于预期","note":""},"002681":{"pct":-2.96,"verdict":"符合预期","note":""},"605288":{"pct":0.0,"verdict":"符合预期","note":""},"003033":{"pct":-0.85,"verdict":"低于预期","note":""},"603113":{"pct":4.46,"verdict":"高于预期","note":""},"603580":{"pct":2.06,"verdict":"不判定","note":"落在空档"},"600579":{"pct":0.3,"verdict":"不判定","note":"落在空档"},"002232":{"pct":7.01,"verdict":"高于预期","note":""},"002172":{"pct":-3.18,"verdict":"低于预期","note":""},"002724":{"pct":-2.6,"verdict":"低于预期","note":""},"000628":{"pct":-0.9,"verdict":"低于预期","note":""},"603662":{"pct":-1.44,"verdict":"低于预期","note":""},"002086":{"pct":0.66,"verdict":"高于预期","note":""},"600571":{"pct":-5.59,"verdict":"低于预期","note":""},"002872":{"pct":-1.28,"verdict":"低于预期","note":""},"601005":{"pct":-5.61,"verdict":"低于预期","note":""},"002918":{"pct":-4.87,"verdict":"不判定","note":"落在空档"},"001278":{"pct":-10.02,"verdict":"低于预期","note":""},"002440":{"pct":0.19,"verdict":"不判定","note":"落在空档"},"603530":{"pct":-0.89,"verdict":"符合预期","note":""},"002474":{"pct":0.7,"verdict":"不判定","note":"落在空档"},"000573":{"pct":2.58,"verdict":"不判定","note":"落在空档"},"600446":{"pct":0.39,"verdict":"不判定","note":"落在空档"},"003043":{"pct":-2.02,"verdict":"符合预期","note":""},"600135":{"pct":-0.31,"verdict":"符合预期","note":""},"002935":{"pct":-1.27,"verdict":"符合预期","note":""},"002850":{"pct":-0.8,"verdict":"符合预期","note":""},"603685":{"pct":1.15,"verdict":"不判定","note":"落在空档"},"000559":{"pct":-0.96,"verdict":"符合预期","note":""},"603997":{"pct":-0.17,"verdict":"符合预期","note":""},"600850":{"pct":1.59,"verdict":"不判定","note":"落在空档"},"002021":{"pct":-1.71,"verdict":"符合预期","note":""},"603297":{"pct":-1.0,"verdict":"符合预期","note":""}}}</script>
+<script>
+/* ZT_EXPECT_RESULT_JS_START */
+(function(){
+  const PENDING = '待 9:25 比对';
+  const LEVELS = ['深水区开','低开','平开','高开','大高开'];
+  const resEls = [...document.querySelectorAll('.exp-res[data-code]')];
+  const inputByCode = {};
+  document.querySelectorAll('input.exp').forEach(i => { inputByCode[i.dataset.code] = i; });
+
+  function norm(s){
+    s = String(s == null ? '' : s).trim();
+    s = s.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    s = s.replace(/[\u2212\u2013\u2014\u2015]/g, '-').replace(/\uFF5E/g, '~');
+    s = s.replace(/[\s\u3000]/g, '');
+    s = s.replace(/[\uFF05\uFF0F]/g, '%');
+    return s;
+  }
+  const NUM = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
+  const reSingle = new RegExp('^(' + NUM + ')%?$');
+  const reRange = new RegExp('^(' + NUM + ')%?(?:~|\u81f3|\u5230|\u2014|-|～)(' + NUM + ')%?$');
+  function parseExpect(raw){
+    const s = norm(raw);
+    if(!s) return {kind:'empty'};
+    if(LEVELS.includes(s)) return {kind:'level', level:s};
+    let m = s.match(reRange);
+    if(m){
+      let lo = parseFloat(m[1]), hi = parseFloat(m[2]);
+      if(lo > hi){ const t = lo; lo = hi; hi = t; }
+      return {kind:'range', lo, hi};
+    }
+    m = s.match(reSingle);
+    if(m) return {kind:'single', v: parseFloat(m[1])};
+    return {kind:'unknown', raw: s};
+  }
+  const EPS = 1e-9;
+  // 档位原口径：深水区开 <= -5；低开 -3～0；高开 +3～+7；大高开 >= +7。平开无口径。
+  // 空档：(-5, -3) 与 (0, +3)。
+  function inGap(p){ return (p > -5 + EPS && p < -3 - EPS) || (p > 0 + EPS && p < 3 - EPS); }
+  function judgeLevel(level, p){
+    if(level === '平开') return '';
+    if(inGap(p)) return '';
+    if(level === '深水区开') return p <= -5 + EPS ? '符合预期' : '高于预期';
+    if(level === '低开'){
+      if(p >= -3 - EPS && p <= 0 + EPS) return '符合预期';
+      return p < -3 ? '低于预期' : '高于预期';
+    }
+    if(level === '高开'){
+      if(p >= 3 - EPS && p <= 7 + EPS) return '符合预期';
+      return p < 3 ? '低于预期' : '高于预期';
+    }
+    if(level === '大高开') return p >= 7 - EPS ? '符合预期' : '低于预期';
+    return '';
+  }
+  function judge(expectRaw, p){
+    const e = parseExpect(expectRaw);
+    if(e.kind === 'empty') return {verdict:'', why:'未填预期'};
+    if(e.kind === 'range'){
+      if(p > e.hi + EPS) return {verdict:'高于预期'};
+      if(p < e.lo - EPS) return {verdict:'低于预期'};
+      return {verdict:'符合预期'};
+    }
+    if(e.kind === 'single'){
+      const d = p - e.v;
+      if(d > 1 + EPS) return {verdict:'高于预期'};
+      if(d < -1 - EPS) return {verdict:'低于预期'};
+      return {verdict:'符合预期'};
+    }
+    if(e.kind === 'level'){
+      const v = judgeLevel(e.level, p);
+      return {verdict:v, why: v ? '' : (e.level === '平开' ? '平开未定区间' : '落在空档')};
+    }
+    return {verdict:'', why:'预期写法无法识别'};
+  }
+  function fmtPct(p){
+    const r = Math.round(p * 100) / 100;
+    return (r > 0 ? '+' : '') + r.toFixed(2) + '%';
+  }
+  function readEmbedded(){
+    const el = document.getElementById('zt-expect-result');
+    if(!el) return {};
+    try { const o = JSON.parse(el.textContent || '{}'); return (o && o.results) || {}; } catch(e){ return {}; }
+  }
+  function readNextOpen(){
+    const o = window.ZT_NEXT_OPEN;
+    if(!o || typeof o !== 'object' || !o.pct || typeof o.pct !== 'object') return {};
+    return o.pct;
+  }
+  function num(x){
+    if(x === null || x === undefined || x === '') return null;
+    const n = typeof x === 'number' ? x : parseFloat(String(x).replace('%',''));
+    return Number.isFinite(n) ? n : null;
+  }
+  function paint(el, o){
+    // o: {state, verdict, pct(number|null), note, pendingText}
+    el.textContent = '';
+    el.dataset.state = o.state;
+    el.classList.remove('r-hi','r-ok','r-lo','r-none','r-pending');
+    const verdict = o.verdict || '';
+    if(o.state === 'pending'){
+      el.classList.add('r-pending');
+      el.textContent = PENDING;
+      return;
+    }
+    const v = document.createElement('b'); v.className = 'rv';
+    if(verdict === '高于预期'){ el.classList.add('r-hi'); v.textContent = '高于预期'; }
+    else if(verdict === '符合预期'){ el.classList.add('r-ok'); v.textContent = '符合预期'; }
+    else if(verdict === '低于预期'){ el.classList.add('r-lo'); v.textContent = '低于预期'; }
+    else { el.classList.add('r-none'); v.textContent = '不判定'; }
+    el.appendChild(v);
+    if(o.pct !== null && o.pct !== undefined){
+      const p = document.createElement('span'); p.className = 'rp';
+      p.textContent = '开盘 ' + fmtPct(o.pct);
+      el.appendChild(p);
+    }
+    if(!verdict && o.note){
+      const n = document.createElement('span'); n.className = 'rn';
+      n.textContent = String(o.note);
+      el.appendChild(n);
+    }
+  }
+  function render(){
+    const embedded = readEmbedded();
+    const nextPct = readNextOpen();
+    resEls.forEach(el => {
+      const code = el.dataset.code;
+      const inp = inputByCode[code];
+      // 1) 页面内嵌的已判定结果优先，所有人打开都能看到
+      const em = embedded[code];
+      if(em && typeof em === 'object'){
+        const p = num(em.pct);
+        const verdict = String(em.verdict || '').trim();
+        if(p === null && !verdict && !em.note){
+          paint(el, {state:'pending'});
+        } else {
+          paint(el, {state: verdict ? 'embedded' : 'embedded-pct', verdict, pct: p, note: em.note ? String(em.note) : ''});
+        }
+        el.dataset.source = 'embedded';
+        return;
+      }
+      // 2) 否则用本机已填预期 + 页面里的次日开盘涨幅
+      const p = num(nextPct[code]);
+      if(p === null){
+        paint(el, {state:'pending'});
+        el.dataset.source = 'pending';
+        return;
+      }
+      const exp = inp ? inp.value.trim() : '';
+      el.dataset.source = 'local';
+      if(!exp){
+        paint(el, {state:'nojudge', verdict:'', pct:p, note:'未填预期'});
+        return;
+      }
+      const j = judge(exp, p);
+      if(j.verdict) paint(el, {state:'judged', verdict:j.verdict, pct:p});
+      else paint(el, {state:'nojudge', verdict:'', pct:p, note:j.why});
+    });
+    if(typeof draw === 'function'){ try { draw(typeof hi === 'undefined' ? null : hi); } catch(e){} }
+  }
+  Object.values(inputByCode).forEach(inp => {
+    inp.addEventListener('input', render);
+    inp.addEventListener('change', render);
+  });
+  window.ZT_EXPECT_JUDGE = judge;
+  window.ZT_EXPECT_RENDER = render;
+  render();
+  window.addEventListener('load', render);
+})();
+/* ZT_EXPECT_RESULT_JS_END */
+</script>
+<script>
+/* EXP_CMP_TABLE_JS_START */
+(function(){
+  const day = document.body.dataset.expectDay || '';
+  const key = 'zt-open-expect:' + day;
+  const PENDING = '待 9:25 比对';
+  const boxes = [...document.querySelectorAll('.xc-box[data-code]')];
+  const inputByCode = {};
+  document.querySelectorAll('input.exp').forEach(i => { inputByCode[i.dataset.code] = i; });
+  function saved(){
+    try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch(e) { return {}; }
+  }
+  // 预期方框：浏览器里改过的值优先，否则用发回的预期（未填的按低开）
+  function expectOf(code){
+    const sv = saved();
+    const inp = inputByCode[code];
+    let v = '';
+    if (inp && inp.value.trim()) v = inp.value.trim();
+    else if (sv[code] && String(sv[code]).trim()) v = String(sv[code]).trim();
+    const box = boxes.find(b => b.dataset.code === code);
+    const dft = box ? box.dataset.default : '';
+    return v ? {v, local: v !== dft} : {v: dft, local: false};
+  }
+  function fmtPct(p){ const r = Math.round(p * 100) / 100; return (r > 0 ? '+' : '') + r.toFixed(2) + '%'; }
+  function num(x){ if(x === null || x === undefined || x === '') return null; const n = typeof x === 'number' ? x : parseFloat(String(x).replace('%','')); return Number.isFinite(n) ? n : null; }
+  function embedded(){ const el = document.getElementById('zt-expect-result'); if(!el) return {}; try { const o = JSON.parse(el.textContent || '{}'); return (o && o.results) || {}; } catch(e){ return {}; } }
+  function nextPct(){ const o = window.ZT_NEXT_OPEN; return (o && typeof o === 'object' && o.pct && typeof o.pct === 'object') ? o.pct : {}; }
+  function isLimitUp(code, p){
+    // 主板涨停 10%；一字预期只注明是否开在涨停价
+    return p !== null && p >= 9.8;
+  }
+  function renderTable(){
+    const em = embedded(), np = nextPct();
+    const tally = {'高于预期':0,'符合预期':0,'低于预期':0,'不判定':0};
+    let judged = 0;
+    const counted = new Set();
+    boxes.forEach(box => {
+      const code = box.dataset.code;
+      const e = expectOf(code);
+      box.textContent = e.v;
+      box.classList.toggle('xc-local', e.local);
+      box.title = e.local ? '浏览器里填写的预期' : '';
+      const tr = box.closest('tr');
+      const dft = tr.querySelector('.xc-dft');
+      if (dft) dft.style.display = e.local ? 'none' : '';
+      const openTd = tr.querySelector('.xc-open');
+      const resTd = tr.querySelector('.xc-res');
+      let p = null, verdict = '', note = '';
+      const m = em[code];
+      if (m && typeof m === 'object') {
+        p = num(m.pct); verdict = String(m.verdict || '').trim(); note = m.note ? String(m.note) : '';
+      } else {
+        p = num(np[code]);
+        if (p !== null) {
+          if (e.v === '一字') { note = isLimitUp(code, p) ? '开在涨停价' : '未开在涨停价'; }
+          else if (typeof window.ZT_EXPECT_JUDGE === 'function') { const j = window.ZT_EXPECT_JUDGE(e.v, p); verdict = j.verdict || ''; note = verdict ? '' : (j.why || ''); }
+        }
+      }
+      if (p === null && !verdict) {
+        openTd.innerHTML = '<span class="xc-pend">' + PENDING + '</span>';
+        resTd.innerHTML = '<span class="xc-badge xb-pending">' + PENDING + '</span>';
+        tr.classList.remove('xr-hi', 'xr-lo');
+        return;
+      }
+      openTd.innerHTML = p === null ? '<span class="xc-pend">—</span>' : '<b>' + fmtPct(p) + '</b>';
+      let cls = 'xb-none', txt = '不判定';
+      if (verdict === '高于预期') { cls = 'xb-hi'; txt = verdict; }
+      else if (verdict === '符合预期') { cls = 'xb-ok'; txt = verdict; }
+      else if (verdict === '低于预期') { cls = 'xb-lo'; txt = verdict; }
+      if(!counted.has(code)){ counted.add(code); tally[txt] = (tally[txt] || 0) + 1; judged++; }
+      tr.classList.toggle('xr-hi', txt === '高于预期');
+      tr.classList.toggle('xr-lo', txt === '低于预期');
+      resTd.innerHTML = '<span class="xc-badge ' + cls + '">' + txt + (txt === '不判定' && note ? '<small>' + note.replace(/</g,'&lt;') + '</small>' : '') + '</span>';
+    });
+    const sum = document.getElementById('xc-sum');
+    if (sum) {
+      if (!judged) sum.innerHTML = '<span class="xs xs-pend">待 9:25 比对</span>';
+      else sum.innerHTML = '<span class="xs xs-hi">高于预期 ' + tally['高于预期'] + '</span><span class="xs xs-ok">符合预期 ' + tally['符合预期'] + '</span><span class="xs xs-lo">低于预期 ' + tally['低于预期'] + '</span>' + (tally['不判定'] ? '<span class="xs xs-none">不判定 ' + tally['不判定'] + '</span>' : '');
+    }
+  }
+  window.ZT_EXPECT_TABLE_RENDER = renderTable;
+  document.querySelectorAll('input.exp').forEach(i => { i.addEventListener('input', renderTable); i.addEventListener('change', renderTable); });
+  window.addEventListener('storage', ev => { if (!ev.key || ev.key === key) renderTable(); });
+  renderTable();
+  window.addEventListener('load', () => setTimeout(renderTable, 0));
+})();
+/* EXP_CMP_TABLE_JS_END */
+</script>
+</body></html>
